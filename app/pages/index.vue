@@ -29,22 +29,64 @@ const countByCategory = (cat: string) =>
   MENU_ITEMS.filter((item) => item.category === cat).length
 
 const featuredProductImages: Record<string, string> = {
+  espresso:
+    'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=500&q=80',
+  americano:
+    'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=500&q=80',
   cappuccino:
     'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80',
+  latte:
+    'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80',
   'spanish-latte':
     'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80',
+  cortado:
+    'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80',
+  'spanish-cortado':
+    'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80',
+  'flat-white':
+    'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80',
+  macchiato:
+    'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=500&q=80',
   v60:
     'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80',
-  'iced-spanish-latte':
+  'iced-americano':
+    'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=500&q=80',
+  'iced-latte':
     'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80',
-  'strawberry-matcha':
+  'iced-spanish-latte':
+    'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80',
+  'iced-vanilla-latte':
+    'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=500&q=80',
+  'iced-caramel-latte':
+    'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=500&q=80',
+  'iced-spanish-cortado':
+    'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80',
+  'classic-matcha':
     'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80',
+  'strawberry-matcha':
+    'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=500&q=80',
+  'mango-matcha':
+    'https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=500&q=80',
+  'passion-fruit-matcha':
+    'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
+  'vanilla-matcha':
+    'https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=500&q=80',
+  'hot-chocolate':
+    'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=500&q=80',
+  'lotus-milkshake':
+    'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
+  'oreo-milkshake':
+    'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80',
+  'vanilla-milkshake':
+    'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80',
   'chocolate-milkshake':
-    'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80'
+    'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80',
+  'strawberry-milkshake':
+    'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80'
 }
 
 const itemsByCategory = (cat: string) =>
-  MENU_ITEMS.filter((item) => item.category === cat)
+  MENU_ITEMS.filter((item) => item.category === cat && !item.featured)
 
 const carouselRefs = ref<Record<string, HTMLElement | null>>({})
 
@@ -55,7 +97,10 @@ const setCarouselRef = (cat: string, el: unknown) => {
 const scrollCarousel = (cat: string, direction: -1 | 1) => {
   const el = carouselRefs.value[cat]
   if (!el) return
-  el.scrollBy({ left: direction * 340, behavior: 'smooth' })
+  el.scrollTo({
+    left: el.scrollLeft + direction * 320,
+    behavior: 'smooth'
+  })
 }
 
 const featuredProducts = computed(() =>
@@ -207,60 +252,6 @@ onMounted(() => {
               </svg>
             </div>
           </template>
-
-          <!-- Duplicate set for seamless mobile marquee -->
-          <NuxtLink
-            v-for="(cat, idx) in MENU_CATEGORIES"
-            :key="`dup-${cat}`"
-            :to="`/menu?category=${encodeURIComponent(cat)}`"
-            class="medallion medallion-duplicate"
-            aria-hidden="true"
-            tabindex="-1"
-          >
-            <div class="medallion-frame">
-              <svg
-                viewBox="0 0 180 180"
-                class="medallion-svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path
-                    :id="`arc-dup-${idx}`"
-                    d="M 24,92 A 66,66 0 0,1 156,92"
-                  />
-                </defs>
-                <text class="medallion-arc-text">
-                  <textPath
-                    :href="`#arc-dup-${idx}`"
-                    startOffset="50%"
-                    text-anchor="middle"
-                  >
-                    {{ cat.toUpperCase() }}
-                  </textPath>
-                </text>
-                <path
-                  d="M 28,118 A 66,66 0 0,1 28,62"
-                  class="medallion-ring"
-                />
-                <path
-                  d="M 152,62 A 66,66 0 0,1 152,118"
-                  class="medallion-ring"
-                />
-              </svg>
-
-              <div class="medallion-photo-wrap">
-                <img
-                  :src="categoryVisuals[cat]?.image"
-                  :alt="cat"
-                  class="medallion-photo"
-                />
-              </div>
-            </div>
-
-            <span class="medallion-count tabular-nums">
-              {{ countByCategory(cat) }} Drinks
-            </span>
-          </NuxtLink>
         </div>
       </div>
     </section>
@@ -313,74 +304,6 @@ onMounted(() => {
               </svg>
             </div>
           </template>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3B — FULL MENU BY CATEGORY -->
-    <section class="home-menu-catalog container reveal">
-      <div
-        v-for="cat in MENU_CATEGORIES"
-        :key="cat"
-        class="catalog-group"
-      >
-        <div class="catalog-head">
-          <div class="catalog-head-left">
-            <h2 class="catalog-title font-serif">{{ cat }}</h2>
-            <span class="catalog-count tabular-nums">
-              {{ itemsByCategory(cat).length }} items
-            </span>
-          </div>
-
-          <div class="catalog-nav">
-            <button
-              type="button"
-              class="carousel-btn"
-              :aria-label="`Previous ${cat}`"
-              @click="scrollCarousel(cat, -1)"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              class="carousel-btn"
-              :aria-label="`Next ${cat}`"
-              @click="scrollCarousel(cat, 1)"
-            >
-              →
-            </button>
-          </div>
-        </div>
-
-        <div
-          :ref="(el) => setCarouselRef(cat, el)"
-          class="catalog-grid"
-        >
-          <article
-            v-for="item in itemsByCategory(cat)"
-            :key="item.id"
-            class="product-card"
-          >
-            <div class="product-card-thumb">
-              <img
-                :src="featuredProductImages[item.id] || categoryVisuals[cat]?.image"
-                :alt="item.name"
-                class="product-card-img"
-              />
-            </div>
-            <div class="product-card-body">
-              <div class="product-card-top">
-                <h3 class="product-card-name font-serif">{{ item.name }}</h3>
-                <span v-if="item.tag" class="product-card-tag">{{ item.tag }}</span>
-              </div>
-              <p v-if="item.description" class="product-card-desc">
-                {{ item.description }}
-              </p>
-            </div>
-            <span class="product-card-price tabular-nums">
-              AED {{ item.price }}
-            </span>
-          </article>
         </div>
       </div>
     </section>
@@ -687,13 +610,14 @@ onMounted(() => {
   flex-wrap: nowrap;
   align-items: center;
   gap: 1.5rem;
-  width: max-content;
-  animation: medallion-marquee 18s linear infinite;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: 20px;
 }
 
-.medallion-viewport:hover .medallion-strip,
-.medallion-viewport:active .medallion-strip {
-  animation-play-state: paused;
+.medallion-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .medallion {
@@ -703,15 +627,6 @@ onMounted(() => {
   align-items: center;
   gap: 0;
   transition: transform 0.35s var(--ease-editorial);
-}
-
-@keyframes medallion-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
 }
 
 .medallion:hover {
@@ -1022,6 +937,7 @@ onMounted(() => {
   display: flex;
   gap: 1.15rem;
   overflow-x: auto;
+  scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   padding-bottom: 0.5rem;
