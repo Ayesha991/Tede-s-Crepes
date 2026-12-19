@@ -169,14 +169,14 @@ export const MENU_ITEMS: MenuItem[] = [
 ]
 
 export const CAFE_INFO = {
-  name: "Tede's Crepes",
+  name: "Teddy’s Crepes",
   tagline: 'Specialty Coffee, Matcha & Crepes',
-  address: '[Street Address Placeholder]',
-  city: '[City, Country Placeholder]',
-  phone: '[+00 000 000 0000]',
-  whatsappUrl: 'https://wa.me/0000000000',
-  mapsUrl: 'https://maps.google.com/?q=Tedes+Crepes',
-  email: '[hello@tedescrepes.com]',
+  address: 'Nad al Sheba 1',
+  city: 'Dubai, UAE',
+  phone: '+971 55 255 5740',
+  whatsappUrl: 'https://wa.me/971552555740',
+  mapsUrl: 'https://maps.app.goo.gl/eZckYRA5QJtikh7M9?g_st=ipc',
+  email: '[hello@teddyscrepes.com]',
   hours: [
     { days: 'Monday – Friday', time: '[00:00 AM – 00:00 PM]' },
     { days: 'Saturday – Sunday', time: '[00:00 AM – 00:00 PM]' }

@@ -137,7 +137,7 @@ onMounted(() => {
       <div class="hero-bg">
         <img
           src="/images/hero-latte.jpg"
-          alt="Latte art in a warm ceramic cup at Tede's Crepes"
+          alt="Latte art in a warm ceramic cup at Teddy’s Crepes"
           class="hero-bg-img"
         />
         <div class="hero-scrim" aria-hidden="true" />

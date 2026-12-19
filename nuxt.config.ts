@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   app: {
     head: {
-      title: "Tede's Crepes — Specialty Coffee, Matcha & Crepes",
+      title: "Teddy’s Crepes — Specialty Coffee, Matcha & Crepes",
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {

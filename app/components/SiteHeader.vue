@@ -101,7 +101,7 @@ watch(
         </svg>
       </NuxtLink>
 
-      <NuxtLink to="/" class="bottom-center-badge" aria-label="Tede's Crepes">
+      <NuxtLink to="/" class="bottom-center-badge" aria-label="Teddy’s Crepes">
         <svg viewBox="0 0 32 32" class="center-flower-svg">
           <g
             fill="none"
