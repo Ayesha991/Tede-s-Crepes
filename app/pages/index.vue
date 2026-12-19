@@ -554,7 +554,7 @@ onMounted(() => {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: -2px;
   z-index: 1;
   line-height: 0;
   pointer-events: none;
@@ -992,7 +992,7 @@ onMounted(() => {
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-bottom: 0.5rem;
+  padding: 6px 0 0.5rem;
 }
 
 .catalog-grid::-webkit-scrollbar {
