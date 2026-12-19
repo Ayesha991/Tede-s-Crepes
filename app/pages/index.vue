@@ -771,6 +771,7 @@ onMounted(() => {
 }
 
 .featured-cat-card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -819,6 +820,7 @@ onMounted(() => {
 }
 
 .featured-cat-pill {
+  margin-top: auto;
   display: inline-block;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
