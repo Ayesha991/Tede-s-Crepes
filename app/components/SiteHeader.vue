@@ -47,7 +47,7 @@ watch(
   >
     <div class="container header-inner">
       <NuxtLink to="/" class="brand-wordmark font-serif">
-        <span class="brand-icon" aria-hidden="true">✻</span>
+        <img src="/tedy.jpeg" alt="Teddy’s Crepes logo" class="brand-logo-img" />
         {{ CAFE_INFO.name }}
       </NuxtLink>
 
@@ -108,24 +108,7 @@ watch(
       </NuxtLink>
 
       <NuxtLink to="/" class="bottom-center-badge" aria-label="Teddy’s Crepes">
-        <svg viewBox="0 0 32 32" class="center-flower-svg">
-          <g
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M16 4 C17.5 9 17.5 11.5 16 14 C14.5 11.5 14.5 9 16 4 Z" />
-            <path d="M16 28 C17.5 23 17.5 20.5 16 18 C14.5 20.5 14.5 23 16 28 Z" />
-            <path d="M4 16 C9 14.5 11.5 14.5 14 16 C11.5 17.5 9 17.5 4 16 Z" />
-            <path d="M28 16 C23 14.5 20.5 14.5 18 16 C20.5 17.5 23 17.5 28 16 Z" />
-            <path d="M7.5 7.5 C11 9.5 13 11.5 14.5 13.5 C11.5 12.5 9.5 10.5 7.5 7.5 Z" />
-            <path d="M24.5 7.5 C22.5 10.5 20.5 12.5 17.5 13.5 C19 11.5 21 9.5 24.5 7.5 Z" />
-            <path d="M7.5 24.5 C9.5 21.5 11.5 19.5 14.5 18.5 C13 20.5 11 22.5 7.5 24.5 Z" />
-            <path d="M24.5 24.5 C21 22.5 19 20.5 17.5 18.5 C20.5 19.5 22.5 21.5 24.5 24.5 Z" />
-          </g>
-        </svg>
+        <img src="/tedy.jpeg" alt="Teddy’s Crepes" class="center-logo-img" />
       </NuxtLink>
 
       <NuxtLink to="/#find-us" class="bottom-icon-link" aria-label="Find Us">
@@ -218,9 +201,11 @@ watch(
   transition: color 0.3s ease;
 }
 
-.brand-icon {
-  font-size: 1.15rem;
-  line-height: 1;
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
 }
 
 .desktop-nav {
@@ -388,14 +373,15 @@ watch(
   width: 46px;
   height: 46px;
   border-radius: 999px;
-  background-color: var(--burgundy);
-  color: var(--bg-cream);
+  overflow: hidden;
+  border: 2px solid var(--burgundy);
   box-shadow: 0 4px 12px rgba(100, 30, 50, 0.25);
 }
 
-.center-flower-svg {
-  width: 24px;
-  height: 24px;
+.center-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 768px) {
