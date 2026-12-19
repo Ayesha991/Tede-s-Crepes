@@ -251,7 +251,59 @@ onMounted(() => {
                 </g>
               </svg>
             </div>
-          </template>
+          <!-- Duplicate set for seamless mobile-only marquee (< 768px) -->
+          <NuxtLink
+            v-for="(cat, idx) in MENU_CATEGORIES"
+            :key="`dup-${cat}`"
+            :to="`/menu?category=${encodeURIComponent(cat)}`"
+            class="medallion medallion-duplicate"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <div class="medallion-frame">
+              <svg
+                viewBox="0 0 180 180"
+                class="medallion-svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <path
+                    :id="`arc-dup-${idx}`"
+                    d="M 24,92 A 66,66 0 0,1 156,92"
+                  />
+                </defs>
+                <text class="medallion-arc-text">
+                  <textPath
+                    :href="`#arc-dup-${idx}`"
+                    startOffset="50%"
+                    text-anchor="middle"
+                  >
+                    {{ cat.toUpperCase() }}
+                  </textPath>
+                </text>
+                <path
+                  d="M 28,118 A 66,66 0 0,1 28,62"
+                  class="medallion-ring"
+                />
+                <path
+                  d="M 152,62 A 66,66 0 0,1 152,118"
+                  class="medallion-ring"
+                />
+              </svg>
+
+              <div class="medallion-photo-wrap">
+                <img
+                  :src="categoryVisuals[cat]?.image"
+                  :alt="cat"
+                  class="medallion-photo"
+                />
+              </div>
+            </div>
+
+            <span class="medallion-count tabular-nums">
+              {{ countByCategory(cat) }} Drinks
+            </span>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -303,7 +355,59 @@ onMounted(() => {
                 />
               </svg>
             </div>
-          </template>
+          <!-- Duplicate set for seamless mobile-only marquee (< 768px) -->
+          <NuxtLink
+            v-for="(cat, idx) in MENU_CATEGORIES"
+            :key="`dup-${cat}`"
+            :to="`/menu?category=${encodeURIComponent(cat)}`"
+            class="medallion medallion-duplicate"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <div class="medallion-frame">
+              <svg
+                viewBox="0 0 180 180"
+                class="medallion-svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <path
+                    :id="`arc-dup-${idx}`"
+                    d="M 24,92 A 66,66 0 0,1 156,92"
+                  />
+                </defs>
+                <text class="medallion-arc-text">
+                  <textPath
+                    :href="`#arc-dup-${idx}`"
+                    startOffset="50%"
+                    text-anchor="middle"
+                  >
+                    {{ cat.toUpperCase() }}
+                  </textPath>
+                </text>
+                <path
+                  d="M 28,118 A 66,66 0 0,1 28,62"
+                  class="medallion-ring"
+                />
+                <path
+                  d="M 152,62 A 66,66 0 0,1 152,118"
+                  class="medallion-ring"
+                />
+              </svg>
+
+              <div class="medallion-photo-wrap">
+                <img
+                  :src="categoryVisuals[cat]?.image"
+                  :alt="cat"
+                  class="medallion-photo"
+                />
+              </div>
+            </div>
+
+            <span class="medallion-count tabular-nums">
+              {{ countByCategory(cat) }} Drinks
+            </span>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -567,6 +671,21 @@ onMounted(() => {
 }
 
 @media (min-width: 768px) {
+  .medallion-viewport {
+    overflow: visible;
+    padding-inline: 32px;
+  }
+
+  .medallion-strip {
+    width: 100%;
+    justify-content: space-between;
+    animation: none;
+  }
+
+  .medallion-duplicate {
+    display: none;
+  }
+
   .hero {
     min-height: 100vh;
   }
@@ -610,14 +729,13 @@ onMounted(() => {
   flex-wrap: nowrap;
   align-items: center;
   gap: 1.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding-inline: 20px;
+  width: max-content;
+  animation: medallion-marquee 18s linear infinite;
 }
 
-.medallion-strip::-webkit-scrollbar {
-  display: none;
+.medallion-viewport:hover .medallion-strip,
+.medallion-viewport:active .medallion-strip {
+  animation-play-state: paused;
 }
 
 .medallion {
@@ -627,6 +745,24 @@ onMounted(() => {
   align-items: center;
   gap: 0;
   transition: transform 0.35s var(--ease-editorial);
+}
+
+@keyframes medallion-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes medallion-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .medallion:hover {
@@ -713,6 +849,10 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     flex-wrap: nowrap;
+    animation: none;
+  }
+
+  .medallion {
     animation: none;
   }
 
