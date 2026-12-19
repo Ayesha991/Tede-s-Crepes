@@ -926,6 +926,8 @@ onMounted(() => {
 
 /* Full Menu Catalog on Homepage */
 .home-menu-catalog {
+  margin-top: -5.5rem;
+  padding-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
