@@ -75,8 +75,10 @@ watch(
       </div>
     </div>
 
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar (outside header so backdrop-filter never traps fixed positioning) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
       <NuxtLink to="/" class="bottom-icon-link" aria-label="Home">
         <svg viewBox="0 0 24 24" class="nav-svg">
           <path
@@ -158,7 +160,6 @@ watch(
         </svg>
       </a>
     </nav>
-  </header>
 </template>
 
 <style scoped>
