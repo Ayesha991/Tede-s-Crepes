@@ -1143,6 +1143,10 @@ onMounted(() => {
 }
 
 /* Location */
+.location-section {
+  margin-top: -2.5rem;
+}
+
 .location-card {
   display: grid;
   grid-template-columns: 1fr;

@@ -77,22 +77,85 @@ watch(
 
     <!-- Mobile Bottom Navigation Bar -->
     <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-      <NuxtLink to="/" class="bottom-nav-link" active-class="is-active">
-        Home
+      <NuxtLink to="/" class="bottom-icon-link" aria-label="Home">
+        <svg viewBox="0 0 24 24" class="nav-svg">
+          <path
+            d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"
+            fill="currentColor"
+          />
+        </svg>
       </NuxtLink>
-      <NuxtLink to="/#categories" class="bottom-nav-link" active-class="is-active">
-        Menu
+
+      <NuxtLink to="/#categories" class="bottom-icon-link" aria-label="Menu">
+        <svg viewBox="0 0 24 24" class="nav-svg">
+          <path
+            d="M7 3v7a2 2 0 0 0 2 2v9M5 3v4M9 3v4M16 3v18M16 3c2 0 3 2 3 5s-1 5-3 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </NuxtLink>
-      <NuxtLink to="/#find-us" class="bottom-nav-link">
-        Find Us
+
+      <NuxtLink to="/" class="bottom-center-badge" aria-label="Tede's Crepes">
+        <svg viewBox="0 0 32 32" class="center-flower-svg">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 4 C17.5 9 17.5 11.5 16 14 C14.5 11.5 14.5 9 16 4 Z" />
+            <path d="M16 28 C17.5 23 17.5 20.5 16 18 C14.5 20.5 14.5 23 16 28 Z" />
+            <path d="M4 16 C9 14.5 11.5 14.5 14 16 C11.5 17.5 9 17.5 4 16 Z" />
+            <path d="M28 16 C23 14.5 20.5 14.5 18 16 C20.5 17.5 23 17.5 28 16 Z" />
+            <path d="M7.5 7.5 C11 9.5 13 11.5 14.5 13.5 C11.5 12.5 9.5 10.5 7.5 7.5 Z" />
+            <path d="M24.5 7.5 C22.5 10.5 20.5 12.5 17.5 13.5 C19 11.5 21 9.5 24.5 7.5 Z" />
+            <path d="M7.5 24.5 C9.5 21.5 11.5 19.5 14.5 18.5 C13 20.5 11 22.5 7.5 24.5 Z" />
+            <path d="M24.5 24.5 C21 22.5 19 20.5 17.5 18.5 C20.5 19.5 22.5 21.5 24.5 24.5 Z" />
+          </g>
+        </svg>
       </NuxtLink>
+
+      <NuxtLink to="/#find-us" class="bottom-icon-link" aria-label="Find Us">
+        <svg viewBox="0 0 24 24" class="nav-svg">
+          <path
+            d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75" />
+        </svg>
+      </NuxtLink>
+
       <a
         :href="CAFE_INFO.whatsappUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="bottom-nav-cta"
+        class="bottom-icon-link"
+        aria-label="Order on WhatsApp"
       >
-        WhatsApp
+        <svg viewBox="0 0 24 24" class="nav-svg">
+          <path
+            d="M6 8h12l1 12H5L6 8z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9 8V6a3 3 0 0 1 6 0v2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
       </a>
     </nav>
   </header>
@@ -291,39 +354,45 @@ watch(
   z-index: 60;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem;
-  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
-  background-color: rgba(248, 241, 231, 0.98);
-  backdrop-filter: blur(12px);
+  justify-content: space-around;
+  height: 60px;
+  padding: 0 0.5rem env(safe-area-inset-bottom);
+  background-color: var(--bg-cream);
   border-top: 1px solid rgba(100, 30, 50, 0.16);
-  box-shadow: 0 -6px 24px rgba(48, 37, 42, 0.08);
+  border-radius: 0;
+  margin: 0;
+  box-shadow: 0 -4px 20px rgba(48, 37, 42, 0.08);
 }
 
-.bottom-nav-link {
-  flex: 1;
-  text-align: center;
-  padding: 0.55rem 0.4rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-dark);
-  border-radius: 999px;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.bottom-nav-link.is-active {
+.bottom-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   color: var(--burgundy);
-  background-color: rgba(100, 30, 50, 0.08);
 }
 
-.bottom-nav-cta {
-  padding: 0.55rem 1rem;
+.nav-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-center-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
   border-radius: 999px;
   background-color: var(--burgundy);
   color: var(--bg-cream);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(100, 30, 50, 0.25);
+}
+
+.center-flower-svg {
+  width: 24px;
+  height: 24px;
 }
 
 @media (min-width: 768px) {
