@@ -251,59 +251,7 @@ onMounted(() => {
                 </g>
               </svg>
             </div>
-          <!-- Duplicate set for seamless mobile-only marquee (< 768px) -->
-          <NuxtLink
-            v-for="(cat, idx) in MENU_CATEGORIES"
-            :key="`dup-${cat}`"
-            :to="`/menu?category=${encodeURIComponent(cat)}`"
-            class="medallion medallion-duplicate"
-            aria-hidden="true"
-            tabindex="-1"
-          >
-            <div class="medallion-frame">
-              <svg
-                viewBox="0 0 180 180"
-                class="medallion-svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path
-                    :id="`arc-dup-${idx}`"
-                    d="M 24,92 A 66,66 0 0,1 156,92"
-                  />
-                </defs>
-                <text class="medallion-arc-text">
-                  <textPath
-                    :href="`#arc-dup-${idx}`"
-                    startOffset="50%"
-                    text-anchor="middle"
-                  >
-                    {{ cat.toUpperCase() }}
-                  </textPath>
-                </text>
-                <path
-                  d="M 28,118 A 66,66 0 0,1 28,62"
-                  class="medallion-ring"
-                />
-                <path
-                  d="M 152,62 A 66,66 0 0,1 152,118"
-                  class="medallion-ring"
-                />
-              </svg>
-
-              <div class="medallion-photo-wrap">
-                <img
-                  :src="categoryVisuals[cat]?.image"
-                  :alt="cat"
-                  class="medallion-photo"
-                />
-              </div>
-            </div>
-
-            <span class="medallion-count tabular-nums">
-              {{ countByCategory(cat) }} Drinks
-            </span>
-          </NuxtLink>
+          </template>
         </div>
       </div>
     </section>
@@ -355,59 +303,7 @@ onMounted(() => {
                 />
               </svg>
             </div>
-          <!-- Duplicate set for seamless mobile-only marquee (< 768px) -->
-          <NuxtLink
-            v-for="(cat, idx) in MENU_CATEGORIES"
-            :key="`dup-${cat}`"
-            :to="`/menu?category=${encodeURIComponent(cat)}`"
-            class="medallion medallion-duplicate"
-            aria-hidden="true"
-            tabindex="-1"
-          >
-            <div class="medallion-frame">
-              <svg
-                viewBox="0 0 180 180"
-                class="medallion-svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path
-                    :id="`arc-dup-${idx}`"
-                    d="M 24,92 A 66,66 0 0,1 156,92"
-                  />
-                </defs>
-                <text class="medallion-arc-text">
-                  <textPath
-                    :href="`#arc-dup-${idx}`"
-                    startOffset="50%"
-                    text-anchor="middle"
-                  >
-                    {{ cat.toUpperCase() }}
-                  </textPath>
-                </text>
-                <path
-                  d="M 28,118 A 66,66 0 0,1 28,62"
-                  class="medallion-ring"
-                />
-                <path
-                  d="M 152,62 A 66,66 0 0,1 152,118"
-                  class="medallion-ring"
-                />
-              </svg>
-
-              <div class="medallion-photo-wrap">
-                <img
-                  :src="categoryVisuals[cat]?.image"
-                  :alt="cat"
-                  class="medallion-photo"
-                />
-              </div>
-            </div>
-
-            <span class="medallion-count tabular-nums">
-              {{ countByCategory(cat) }} Drinks
-            </span>
-          </NuxtLink>
+          </template>
         </div>
       </div>
     </section>
@@ -890,10 +786,10 @@ onMounted(() => {
 
 .featured-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   margin-bottom: 2.5rem;
 }
 
