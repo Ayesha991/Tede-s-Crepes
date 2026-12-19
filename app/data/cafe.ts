@@ -178,7 +178,7 @@ export const CAFE_INFO = {
   mapsUrl: 'https://maps.app.goo.gl/eZckYRA5QJtikh7M9?g_st=ipc',
   email: '[hello@teddyscrepes.com]',
   hours: [
-    { days: 'Monday – Friday', time: '[00:00 AM – 00:00 PM]' },
-    { days: 'Saturday – Sunday', time: '[00:00 AM – 00:00 PM]' }
+    { days: 'Monday – Friday', time: '12:00 PM – 11:00 PM' },
+    { days: 'Saturday – Sunday', time: '12:00 PM – 11:00 PM' }
   ]
 }
