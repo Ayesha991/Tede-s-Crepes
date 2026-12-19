@@ -264,7 +264,7 @@ onMounted(() => {
             <p class="eyebrow">From The Bar</p>
             <h2 class="section-title font-serif">Featured Menu</h2>
           </div>
-          <NuxtLink to="/menu" class="btn-outline">Explore Full Menu</NuxtLink>
+          <NuxtLink to="/menu" class="btn-outline featured-explore-btn">Explore Menu</NuxtLink>
         </div>
 
         <div class="featured-cards-row">
@@ -567,6 +567,10 @@ onMounted(() => {
 }
 
 @media (min-width: 768px) {
+  .featured-header .eyebrow {
+    display: block;
+  }
+
   .medallion-viewport {
     overflow: visible;
     padding-inline: 32px;
@@ -612,7 +616,6 @@ onMounted(() => {
   background-color: var(--bg-cream);
   padding: 1rem 0 2.75rem;
   margin-top: -5.5rem;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .medallion-viewport {
@@ -776,6 +779,7 @@ onMounted(() => {
 .featured-menu {
   margin-top: -5.5rem;
   padding: 2.5rem 0 4.5rem;
+  border-top: 1px solid var(--border-subtle);
   background: linear-gradient(
     180deg,
     var(--bg-cream) 0%,
@@ -791,6 +795,16 @@ onMounted(() => {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 2.5rem;
+}
+
+.featured-header .eyebrow {
+  display: none;
+}
+
+.featured-explore-btn {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 
 .featured-intro {
