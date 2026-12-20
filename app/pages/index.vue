@@ -22,6 +22,10 @@ const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
     image:
       'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
     subtitle: 'Artisan Cocoa & House Shakes'
+  },
+  Refreshers: {
+    image: '/images/refreshers/fresh fusion.jpeg',
+    subtitle: 'Sparkling & Fruity'
   }
 }
 
@@ -105,6 +109,17 @@ const scrollCarousel = (cat: string, direction: -1 | 1) => {
 
 const featuredProducts = computed(() =>
   MENU_ITEMS.filter((item) => item.featured).slice(0, 4)
+)
+
+const favouriteIds = [
+  'strawberry-matcha',
+  'chocolate-milkshake',
+  'classic-matcha',
+  'oreo-milkshake'
+]
+
+const favouriteProducts = computed(() =>
+  MENU_ITEMS.filter((item) => favouriteIds.includes(item.id))
 )
 
 onMounted(() => {
@@ -308,71 +323,35 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- SECTION 3B — FULL MENU BY CATEGORY -->
-    <section class="home-menu-catalog container reveal">
-      <div
-        v-for="cat in MENU_CATEGORIES"
-        :key="cat"
-        class="catalog-group"
-      >
-        <div class="catalog-head">
-          <div class="catalog-head-left">
-            <h2 class="catalog-title font-serif">{{ cat }}</h2>
-            <span class="catalog-count tabular-nums">
-              {{ itemsByCategory(cat).length }} items
-            </span>
-          </div>
-
-          <div class="catalog-nav">
-            <button
-              type="button"
-              class="carousel-btn"
-              :aria-label="`Previous ${cat}`"
-              @click="scrollCarousel(cat, -1)"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              class="carousel-btn"
-              :aria-label="`Next ${cat}`"
-              @click="scrollCarousel(cat, 1)"
-            >
-              →
-            </button>
-          </div>
+    <!-- SECTION 3B — HOUSE FAVOURITES -->
+    <section class="favourites-section container reveal">
+      <div class="featured-header">
+        <div>
+          <p class="eyebrow">Curated</p>
+          <h2 class="section-title font-serif">Favourites</h2>
         </div>
+        <NuxtLink to="/menu" class="btn-outline featured-explore-btn">Explore Menu →</NuxtLink>
+      </div>
 
-        <div
-          :ref="(el) => setCarouselRef(cat, el)"
-          class="catalog-grid"
+      <div class="favourites-grid">
+        <article
+          v-for="item in favouriteProducts"
+          :key="item.id"
+          class="fav-card"
         >
-          <article
-            v-for="item in itemsByCategory(cat)"
-            :key="item.id"
-            class="product-card"
-          >
-            <div class="product-card-thumb">
-              <img
-                :src="featuredProductImages[item.id] || categoryVisuals[cat]?.image"
-                :alt="item.name"
-                class="product-card-img"
-              />
-            </div>
-            <div class="product-card-body">
-              <div class="product-card-top">
-                <h3 class="product-card-name font-serif">{{ item.name }}</h3>
-                <span v-if="item.tag" class="product-card-tag">{{ item.tag }}</span>
-              </div>
-              <p v-if="item.description" class="product-card-desc">
-                {{ item.description }}
-              </p>
-            </div>
-            <span class="product-card-price tabular-nums">
-              AED {{ item.price }}
-            </span>
-          </article>
-        </div>
+          <div class="fav-thumb">
+            <img
+              :src="featuredProductImages[item.id] || categoryVisuals[item.category]?.image"
+              :alt="item.name"
+              class="fav-img"
+            />
+          </div>
+          <div class="fav-body">
+            <h3 class="fav-name font-serif">{{ item.name }}</h3>
+            <p class="fav-cat">{{ item.category }}</p>
+          </div>
+          <span class="fav-price tabular-nums">AED {{ item.price }}</span>
+        </article>
       </div>
     </section>
 
@@ -1406,6 +1385,83 @@ onMounted(() => {
   .location-media {
     order: 0;
     aspect-ratio: 4 / 3;
+  }
+}
+/* House Favourites */
+.favourites-section {
+  margin-top: -4rem;
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.fav-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  border: 1px solid rgba(100, 30, 50, 0.16);
+  border-radius: 12px;
+  transition: transform 0.25s var(--ease-editorial),
+    border-color 0.25s var(--ease-editorial),
+    box-shadow 0.25s var(--ease-editorial);
+}
+
+.fav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--burgundy);
+  box-shadow: 0 10px 24px rgba(100, 30, 50, 0.09);
+}
+
+.fav-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--bg-beige);
+}
+
+.fav-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fav-body {
+  flex: 1;
+  padding: 0.75rem 0.9rem 0.35rem;
+}
+
+.fav-name {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--text-dark);
+}
+
+.fav-cat {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.fav-price {
+  align-self: flex-start;
+  margin: 0.2rem 0.9rem 0.9rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg-beige);
+  color: var(--burgundy);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .favourites-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
   }
 }
 </style>

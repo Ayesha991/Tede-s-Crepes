@@ -13,12 +13,14 @@ export type MenuCategory =
   | 'Iced Coffee'
   | 'Matcha'
   | 'Chocolate & Shakes'
+  | 'Refreshers'
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Hot Coffee',
   'Iced Coffee',
   'Matcha',
-  'Chocolate & Shakes'
+  'Chocolate & Shakes',
+  'Refreshers'
 ]
 
 export const MILK_OPTIONS =
@@ -165,6 +167,32 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Strawberry milkshake',
     price: 22,
     category: 'Chocolate & Shakes'
+  },
+
+  // Refreshers
+  {
+    id: 'fresh-fusion',
+    name: 'Fresh Fusion',
+    price: 25,
+    category: 'Refreshers'
+  },
+  {
+    id: 'galaxy-fizz',
+    name: 'Galaxy Fizz',
+    price: 25,
+    category: 'Refreshers'
+  },
+  {
+    id: 'strawberry-mint-fizz',
+    name: 'Strawberry Mint Fizz',
+    price: 25,
+    category: 'Refreshers'
+  },
+  {
+    id: 'tropical-passion-fizz',
+    name: 'Tropical Passion Fizz',
+    price: 25,
+    category: 'Refreshers'
   }
 ]
 

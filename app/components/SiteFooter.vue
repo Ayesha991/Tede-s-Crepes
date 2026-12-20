@@ -13,7 +13,7 @@ import { CAFE_INFO } from '~/data/cafe'
       <div class="footer-col">
         <p class="footer-heading">Navigation</p>
         <ul class="footer-links">
-          <li><NuxtLink to="/#categories">Menu</NuxtLink></li>
+          <li><NuxtLink to="/menu">Menu</NuxtLink></li>
           <li><NuxtLink to="/#find-us">Find Us</NuxtLink></li>
         </ul>
       </div>

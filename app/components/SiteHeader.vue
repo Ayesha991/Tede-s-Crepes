@@ -7,10 +7,11 @@ const route = useRoute()
 const isScrolled = ref(false)
 const isMobileOpen = ref(false)
 const isHeroRoute = computed(() => route.path === '/')
+const isMenuHero = computed(() => route.path === '/menu' && !isScrolled.value && !isMobileOpen.value)
 const isTransparent = computed(() => isHeroRoute.value && !isScrolled.value && !isMobileOpen.value)
 
 const desktopLinks = [
-  { label: 'Menu', to: '/#categories' },
+  { label: 'Menu', to: '/menu' },
   { label: 'Find Us', to: '/#find-us' }
 ]
 
@@ -43,7 +44,7 @@ watch(
 <template>
   <header
     class="site-header"
-    :class="{ 'is-scrolled': isScrolled, 'is-transparent': isTransparent }"
+    :class="{ 'is-scrolled': isScrolled, 'is-transparent': isTransparent, 'is-menu-hero': isMenuHero }"
   >
     <div class="container header-inner">
       <NuxtLink to="/" class="brand-wordmark font-serif">
@@ -94,7 +95,7 @@ watch(
         </svg>
       </NuxtLink>
 
-      <NuxtLink to="/#categories" class="bottom-icon-link" aria-label="Menu">
+      <NuxtLink to="/menu" class="bottom-icon-link" aria-label="Menu">
         <svg viewBox="0 0 24 24" class="nav-svg">
           <path
             d="M7 3v7a2 2 0 0 0 2 2v9M5 3v4M9 3v4M16 3v18M16 3c2 0 3 2 3 5s-1 5-3 5"
@@ -158,6 +159,11 @@ watch(
 }
 
 .site-header.is-transparent {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.site-header.is-menu-hero {
   background-color: transparent;
   backdrop-filter: none;
 }
