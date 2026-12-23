@@ -230,7 +230,7 @@ onMounted(() => {
               </div>
 
               <span class="medallion-count tabular-nums">
-                {{ countByCategory(cat) }} {{ t('Drinks', 'أصناف') }}
+                {{ countByCategory(cat) }} {{ cat === 'Delicacies' ? t('Items', 'أصناف') : t('Drinks', 'مشروبات') }}
               </span>
             </NuxtLink>
 
