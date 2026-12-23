@@ -483,29 +483,6 @@ watch(
   line-height: 1;
 }
 
-@media (min-width: 768px) {
-  .desktop-nav {
-    display: flex;
-  }
-  .header-cta {
-    display: inline-flex;
-  }
-  .lang-toggle-btn {
-    display: inline-flex;
-  }
-  .mobile-bottom-nav {
-    display: none;
-  }
-  .floating-whatsapp {
-    bottom: 0.75rem;
-    right: 1.5rem;
-  }
-  [dir='rtl'] .floating-whatsapp {
-    right: auto;
-    left: 1.5rem;
-  }
-}
-
 .floating-whatsapp {
   position: fixed;
   bottom: calc(5.25rem + env(safe-area-inset-bottom));
@@ -537,5 +514,28 @@ watch(
 .floating-wa-svg {
   width: 24px;
   height: 24px;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex;
+  }
+  .header-cta {
+    display: inline-flex;
+  }
+  .lang-toggle-btn {
+    display: inline-flex;
+  }
+  .mobile-bottom-nav {
+    display: none;
+  }
+  .floating-whatsapp {
+    bottom: 0.35rem;
+    right: 1.5rem;
+  }
+  [dir='rtl'] .floating-whatsapp {
+    right: auto;
+    left: 1.5rem;
+  }
 }
 </style>
