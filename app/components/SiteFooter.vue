@@ -18,6 +18,7 @@ const { t } = useLocale()
         <ul class="footer-links">
           <li><NuxtLink to="/menu">{{ t('Menu', 'القائمة') }}</NuxtLink></li>
           <li><NuxtLink to="/#find-us">{{ t('Find Us', 'موقعنا') }}</NuxtLink></li>
+          <li><NuxtLink to="/contact">{{ t('Contact', 'تواصل معنا') }}</NuxtLink></li>
         </ul>
       </div>
 

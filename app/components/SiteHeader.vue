@@ -18,7 +18,8 @@ const isTransparent = computed(() => isHeroRoute.value && !isScrolled.value && !
 const desktopLinks = computed(() => [
   { label: t('Menu', 'القائمة'), to: '/menu' },
   { label: t('Favourites', 'المفضلة'), to: '/favourites' },
-  { label: t('Find Us', 'موقعنا'), to: '/#find-us' }
+  { label: t('Find Us', 'موقعنا'), to: '/#find-us' },
+  { label: t('Contact', 'تواصل معنا'), to: '/contact' }
 ])
 
 const mobileLinks = [
@@ -148,14 +149,12 @@ watch(
         </svg>
       </NuxtLink>
 
-      <button
-        type="button"
-        class="bottom-icon-link bottom-lang-btn"
-        :aria-label="locale === 'en' ? 'Switch to Arabic' : 'Switch to English'"
-        @click="toggleLocale"
-      >
-        <span class="bottom-lang-text">{{ locale === 'en' ? 'عربي' : 'EN' }}</span>
-      </button>
+      <NuxtLink to="/contact" class="bottom-icon-link" aria-label="Contact">
+        <svg viewBox="0 0 24 24" class="nav-svg">
+          <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+          <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </NuxtLink>
     </nav>
 
   <!-- Floating WhatsApp Button -->
@@ -311,10 +310,10 @@ watch(
 }
 
 .lang-toggle-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 0.9rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
   border: 1px solid rgba(100, 30, 50, 0.25);
   background: rgba(255, 255, 255, 0.75);
