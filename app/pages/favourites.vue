@@ -229,6 +229,26 @@ const productImages: Record<string, string> = {
   gap: 1.5rem;
 }
 
+@media (max-width: 640px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .product-card-body {
+    padding: 0.6rem 0.7rem 0.25rem;
+  }
+
+  .product-card-name {
+    font-size: 0.95rem;
+  }
+
+  .product-card-price {
+    padding: 0 0.7rem 0.7rem;
+    font-size: 0.85rem;
+  }
+}
+
 .product-card {
   cursor: pointer;
   display: flex;
