@@ -88,14 +88,6 @@ const handleSubmit = () => {
             <h2 class="info-value font-serif">
               {{ t(CAFE_INFO.address, 'ند الشبا 1') }}, {{ t(CAFE_INFO.city, 'دبي، الإمارات العربية المتحدة') }}
             </h2>
-            <a
-              :href="CAFE_INFO.mapsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="info-link"
-            >
-              {{ t('Open in Google Maps', 'افتح في خرائط جوجل') }} {{ t('→', '←') }}
-            </a>
           </div>
 
           <div class="map-embed-wrap">
