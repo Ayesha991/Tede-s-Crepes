@@ -72,15 +72,12 @@ const productImages: Record<string, string> = {
   'passion-fruit-matcha': '/images/matcha/passion fruit matcha.jpg',
   'vanilla-matcha': '/images/matcha/vanilla matcha.jpeg',
   'hot-chocolate': '/images/hot chocolate/hot chocolate.jpeg',
-  'lotus-milkshake':
-    'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
-  'oreo-milkshake':
-    'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80',
-  'vanilla-milkshake': '/images/vanilla milkshake.jpg',
+  'lotus-milkshake': '/images/milkshakes/lotus milkshake.jpg',
+  'oreo-milkshake': '/images/milkshakes/oreo milkshake.jpg',
+  'vanilla-milkshake': '/images/milkshakes/vanilla milkshake.jpg',
   'chocolate-milkshake':
     'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80',
-  'strawberry-milkshake':
-    'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80',
+  'strawberry-milkshake': '/images/milkshakes/strawberry milkshake.jpg',
   'fresh-fusion': '/images/refreshers/fresh fusion.jpeg',
   'galaxy-fizz': '/images/refreshers/galaxy fizz.jpeg',
   'strawberry-mint-fizz': '/images/refreshers/strawberry mint fizz.jpeg',
