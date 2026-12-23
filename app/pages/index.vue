@@ -26,7 +26,7 @@ const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
     image: '/images/refreshers/fresh fusion.jpeg',
     subtitle: 'Sparkling & Fruity'
   },
-  Delicacies: {
+  Sweets: {
     image: '/images/delicacies/Crepes.jpeg',
     subtitle: 'Cookies, Crepes & Sweets'
   }
@@ -67,12 +67,12 @@ const featuredProductImages: Record<string, string> = {
     'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
   'vanilla-matcha': '/images/matcha/vanilla matcha.jpeg',
   'hot-chocolate': '/images/hot chocolate/hot chocolate.jpeg',
-  'lotus-milkshake': '/images/milkshakes/lotus milkshake.jpg',
-  'oreo-milkshake': '/images/milkshakes/oreo milkshake.jpg',
-  'vanilla-milkshake': '/images/milkshakes/vanilla milkshake.jpg',
+  'lotus-milkshake': '/images/milkshakes/lotus milkshake.jpeg',
+  'oreo-milkshake': '/images/milkshakes/oreo milkshake.jpeg',
+  'vanilla-milkshake': '/images/milkshakes/vanilla milkshake.jpeg',
   'chocolate-milkshake':
     'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80',
-  'strawberry-milkshake': '/images/milkshakes/strawberry milkshake.jpg'
+  'strawberry-milkshake': '/images/milkshakes/strawberry milkshake.jpeg'
 }
 
 const itemsByCategory = (cat: string) =>
@@ -230,7 +230,7 @@ onMounted(() => {
               </div>
 
               <span class="medallion-count tabular-nums">
-                {{ countByCategory(cat) }} {{ cat === 'Delicacies' ? t('Items', 'أصناف') : t('Drinks', 'مشروبات') }}
+                {{ countByCategory(cat) }} {{ cat === 'Sweets' ? t('Items', 'أصناف') : t('Drinks', 'مشروبات') }}
               </span>
             </NuxtLink>
 

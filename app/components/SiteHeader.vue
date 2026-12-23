@@ -521,6 +521,12 @@ watch(
   height: 24px;
 }
 
+@media (max-width: 767px) {
+  .site-header:not(.is-scrolled) .brand-wordmark {
+    color: #ffffff;
+  }
+}
+
 @media (min-width: 768px) {
   .desktop-nav {
     display: flex;

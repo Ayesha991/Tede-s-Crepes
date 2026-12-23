@@ -10,7 +10,7 @@ const CATEGORY_AR: Record<string, string> = {
   Matcha: 'ماتشا',
   'Chocolate & Shakes': 'شوكولاتة وميلك شيك',
   Refreshers: 'منعشات',
-  Delicacies: 'حلويات'
+  Sweets: 'حلويات'
 }
 
 const ITEM_NAME_AR: Record<string, string> = {
@@ -35,7 +35,7 @@ const ITEM_NAME_AR: Record<string, string> = {
   'iced-spanish-latte': 'سبانيش لاتيه مثلج',
   'iced-vanilla-latte': 'فانيلا لاتيه مثلج',
   'iced-caramel-latte': 'كراميل لاتيه مثلج',
-  'iced-spanish-cortado': 'سبانيش كورتادو مثلج',
+  'iced-spanish-cortado': 'كورتادو مثلج',
   'classic-matcha': 'ماتشا كلاسيك',
   'strawberry-matcha': 'ماتشا فراولة',
   'mango-matcha': 'ماتشا مانجو',

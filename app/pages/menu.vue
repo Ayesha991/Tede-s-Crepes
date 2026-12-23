@@ -64,20 +64,19 @@ const productImages: Record<string, string> = {
   'iced-spanish-latte': '/images/iced latte/iced latte.jpeg',
   'iced-vanilla-latte': '/images/iced latte/iced latte.jpeg',
   'iced-caramel-latte': '/images/iced latte/iced latte.jpeg',
-  'iced-spanish-cortado':
-    'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80',
+  'iced-spanish-cortado': '/images/cortado/iced cortado.jpeg',
   'classic-matcha': '/images/matcha/classic matcha.jpeg',
   'strawberry-matcha': '/images/matcha/strawberry matcha.jpeg',
   'mango-matcha': '/images/matcha/mango matcha.jpeg',
   'passion-fruit-matcha': '/images/matcha/passion fruit matcha.jpg',
   'vanilla-matcha': '/images/matcha/vanilla matcha.jpeg',
   'hot-chocolate': '/images/hot chocolate/hot chocolate.jpeg',
-  'lotus-milkshake': '/images/milkshakes/lotus milkshake.jpg',
-  'oreo-milkshake': '/images/milkshakes/oreo milkshake.jpg',
-  'vanilla-milkshake': '/images/milkshakes/vanilla milkshake.jpg',
+  'lotus-milkshake': '/images/milkshakes/lotus milkshake.jpeg',
+  'oreo-milkshake': '/images/milkshakes/oreo milkshake.jpeg',
+  'vanilla-milkshake': '/images/milkshakes/vanilla milkshake.jpeg',
   'chocolate-milkshake':
     'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80',
-  'strawberry-milkshake': '/images/milkshakes/strawberry milkshake.jpg',
+  'strawberry-milkshake': '/images/milkshakes/strawberry milkshake.jpeg',
   'fresh-fusion': '/images/refreshers/fresh fusion.jpeg',
   'galaxy-fizz': '/images/refreshers/galaxy fizz.jpeg',
   'strawberry-mint-fizz': '/images/refreshers/strawberry mint fizz.jpeg',
@@ -231,6 +230,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
                 :src="productImages[item.id] || '/images/menu-drinks.jpg'"
                 :alt="item.name"
                 class="product-card-img"
+                :class="{ 'is-matcha-zoom-out': item.category === 'Matcha' && item.id !== 'strawberry-matcha' }"
               />
               <button
                 type="button"
@@ -796,6 +796,10 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s var(--ease-editorial);
+}
+
+.product-card-img.is-matcha-zoom-out {
+  object-fit: contain;
 }
 
 .product-card:hover .product-card-img {

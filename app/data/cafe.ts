@@ -14,7 +14,7 @@ export type MenuCategory =
   | 'Matcha'
   | 'Chocolate & Shakes'
   | 'Refreshers'
-  | 'Delicacies'
+  | 'Sweets'
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Hot Coffee',
@@ -22,7 +22,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   'Matcha',
   'Chocolate & Shakes',
   'Refreshers',
-  'Delicacies'
+  'Sweets'
 ]
 
 export const MILK_OPTIONS =
@@ -60,36 +60,6 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'flat-white', name: 'Flat white', price: 20, category: 'Hot Coffee' },
   { id: 'piccolo', name: 'Piccolo', price: 20, category: 'Hot Coffee' },
   { id: 'macchiato', name: 'Macchiato', price: 18, category: 'Hot Coffee' },
-  {
-    id: 'v60',
-    name: 'V60',
-    description: 'Hand-poured filter coffee.',
-    price: 32,
-    category: 'Hot Coffee',
-    tag: 'Signature',
-    featured: true
-  },
-  {
-    id: 'v60-tobacco',
-    name: 'V60 — Tobacco',
-    description: 'Hand-poured filter coffee.',
-    price: 32,
-    category: 'Hot Coffee'
-  },
-  {
-    id: 'v60-strawberry-passion',
-    name: 'V60 — Strawberry & Passion Fruit',
-    description: 'Hand-poured filter coffee.',
-    price: 32,
-    category: 'Hot Coffee'
-  },
-  {
-    id: 'v60-strawberry-hibiscus',
-    name: 'V60 — Strawberry & Hibiscus',
-    description: 'Hand-poured filter coffee.',
-    price: 32,
-    category: 'Hot Coffee'
-  },
 
   // Iced Coffee
   {
@@ -121,7 +91,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'iced-spanish-cortado',
-    name: 'Iced Spanish cortado',
+    name: 'Iced cortado',
     price: 22,
     category: 'Iced Coffee'
   },
@@ -142,12 +112,6 @@ export const MENU_ITEMS: MenuItem[] = [
     featured: true
   },
   { id: 'mango-matcha', name: 'Mango matcha', price: 29, category: 'Matcha' },
-  {
-    id: 'passion-fruit-matcha',
-    name: 'Passion fruit matcha',
-    price: 29,
-    category: 'Matcha'
-  },
   {
     id: 'vanilla-matcha',
     name: 'Vanilla matcha',
@@ -221,31 +185,31 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Refreshers'
   },
 
-  // Delicacies
+  // Sweets
   {
     id: 'chocolate-chips-cookie',
     name: 'Chocolate chips cookie',
     price: 13,
-    category: 'Delicacies'
+    category: 'Sweets'
   },
   {
     id: 'kinder-cookie',
     name: 'Kinder cookie',
     price: 13,
-    category: 'Delicacies'
+    category: 'Sweets'
   },
   {
     id: 'molten-cookie-vanilla-ice-cream',
     name: 'Molten cookie and vanilla ice cream',
     price: 25,
-    category: 'Delicacies'
+    category: 'Sweets'
   },
   {
     id: 'crepes',
     name: 'Crepes',
     description: 'Toppings: Nutella, pistachio, kinder, lotus, white chocolate.',
     price: 25,
-    category: 'Delicacies'
+    category: 'Sweets'
   },
   {
     id: 'mini-pancakes',
@@ -253,13 +217,13 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Toppings of your choice: Nutella, kinder, pistachio, lotus, white chocolate.',
     price: 25,
-    category: 'Delicacies'
+    category: 'Sweets'
   },
   {
     id: 'strawberry-chocolate',
     name: 'Strawberry chocolate',
     price: 30,
-    category: 'Delicacies'
+    category: 'Sweets'
   }
 ]
 
