@@ -41,6 +41,15 @@ const { t } = useLocale()
               WhatsApp: {{ CAFE_INFO.phone }}
             </a>
           </li>
+          <li>
+            <a
+              :href="CAFE_INFO.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram: @teddyscrepes
+            </a>
+          </li>
           <li>{{ CAFE_INFO.email }}</li>
         </ul>
       </div>

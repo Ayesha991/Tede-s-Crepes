@@ -270,6 +270,8 @@ export const CAFE_INFO = {
   city: 'Dubai, UAE',
   phone: '+971 55 255 5740',
   whatsappUrl: 'https://wa.me/971552555740',
+  instagramUrl:
+    'https://www.instagram.com/teddyscrepes?hvrq=MW1wMmo5cmM0cGh6cg%3D%3D&utm_source=qr',
   mapsUrl: 'https://maps.app.goo.gl/eZckYRA5QJtikh7M9?g_st=ipc',
   email: '[hello@teddyscrepes.com]',
   hours: [
