@@ -365,7 +365,7 @@ onMounted(() => {
           <div class="location-hours">
             <div v-for="h in CAFE_INFO.hours" :key="h.days" class="hour-row">
               <span>{{ t(h.days, h.days === 'Monday – Friday' ? 'الإثنين – الجمعة' : 'السبت – الأحد') }}</span>
-              <span class="tabular-nums">{{ h.time }}</span>
+              <span class="tabular-nums" dir="ltr">{{ h.time }}</span>
             </div>
           </div>
 

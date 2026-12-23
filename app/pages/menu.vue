@@ -429,6 +429,17 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
   align-items: center;
 }
 
+@media (min-width: 768px) {
+  [dir='rtl'] .menu-hero-grid {
+    direction: ltr;
+  }
+
+  [dir='rtl'] .menu-hero-copy {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
 .menu-hero-title {
   position: relative;
   font-size: clamp(3rem, 6vw, 4.75rem);
