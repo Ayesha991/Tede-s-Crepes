@@ -105,21 +105,25 @@ watch(
         </svg>
       </NuxtLink>
 
-      <NuxtLink to="/menu" class="bottom-icon-link" aria-label="Menu">
+      <NuxtLink to="/#find-us" class="bottom-icon-link" aria-label="Visit">
         <svg viewBox="0 0 24 24" class="nav-svg">
           <path
-            d="M7 3v7a2 2 0 0 0 2 2v9M5 3v4M9 3v4M16 3v18M16 3c2 0 3 2 3 5s-1 5-3 5"
+            d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"
             fill="none"
             stroke="currentColor"
             stroke-width="1.75"
-            stroke-linecap="round"
             stroke-linejoin="round"
           />
+          <circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75" />
         </svg>
       </NuxtLink>
 
-      <NuxtLink to="/" class="bottom-center-badge" aria-label="Teddy’s Crepes">
-        <img src="/tedy.jpeg" alt="Teddy’s Crepes" class="center-logo-img" />
+      <NuxtLink to="/menu" class="bottom-center-badge" aria-label="Menu">
+        <svg viewBox="0 0 24 24" class="center-menu-svg" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="center-menu-label">MENU</span>
       </NuxtLink>
 
       <NuxtLink to="/favourites" class="bottom-icon-link" aria-label="Favourites">
@@ -368,20 +372,19 @@ watch(
 
 .mobile-bottom-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  left: 1rem;
+  right: 1rem;
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  height: 60px;
-  padding: 0 0.5rem env(safe-area-inset-bottom);
+  height: 58px;
+  padding: 0 0.75rem;
   background-color: var(--bg-cream);
-  border-top: 1px solid rgba(100, 30, 50, 0.16);
-  border-radius: 0;
-  margin: 0;
-  box-shadow: 0 -4px 20px rgba(48, 37, 42, 0.08);
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(48, 37, 42, 0.16);
 }
 
 .bottom-icon-link {
@@ -400,20 +403,30 @@ watch(
 
 .bottom-center-badge {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  overflow: hidden;
-  border: 2px solid var(--burgundy);
-  box-shadow: 0 4px 12px rgba(100, 30, 50, 0.25);
+  gap: 0.15rem;
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background-color: var(--bg-beige);
+  color: var(--burgundy);
+  border: 3px solid var(--bg-cream);
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(100, 30, 50, 0.22);
 }
 
-.center-logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.center-menu-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.center-menu-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
 }
 
 @media (min-width: 768px) {
