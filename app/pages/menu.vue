@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS, type MenuCategory } from '~/data/cafe'
+import { MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS, type MenuCategory, type MenuItem } from '~/data/cafe'
+import { useFavorites } from '~/composables/useFavorites'
+
+const { isFavorite, toggleFavorite } = useFavorites()
+const selectedItem = ref<MenuItem | null>(null)
 
 const route = useRoute()
 const router = useRouter()
@@ -81,11 +85,24 @@ const productImages: Record<string, string> = {
   'fresh-fusion': '/images/refreshers/fresh fusion.jpeg',
   'galaxy-fizz': '/images/refreshers/galaxy fizz.jpeg',
   'strawberry-mint-fizz': '/images/refreshers/strawberry mint fizz.jpeg',
-  'tropical-passion-fizz': '/images/refreshers/tropical passion fizz.jpeg'
+  'tropical-passion-fizz': '/images/refreshers/tropical passion fizz.jpeg',
+  'chocolate-chips-cookie': '/images/delicacies/Chocolate chips cookie.jpeg',
+  'kinder-cookie': '/images/delicacies/Kinder cookie.jpeg',
+  'molten-cookie-vanilla-ice-cream':
+    '/images/delicacies/Molten cookie and vanilla ice cream.jpeg',
+  crepes: '/images/delicacies/Crepes.jpeg',
+  'mini-pancakes': '/images/delicacies/Mini pancakes.jpeg',
+  'strawberry-chocolate': '/images/delicacies/Strawberry chocolate.jpeg'
 }
 
 const itemsByCategory = (cat: MenuCategory) =>
   MENU_ITEMS.filter((item) => item.category === cat)
+
+const shareOnWhatsApp = (item: { name: string; price: number }) => {
+  const url = typeof window !== 'undefined' ? window.location.href : ''
+  const text = `Check out ${item.name} (AED ${item.price}) at Teddy’s Crepes! ${url}`
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+}
 </script>
 
 <template>
@@ -159,13 +176,35 @@ const itemsByCategory = (cat: MenuCategory) =>
         >
           {{ cat }}
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-hidden="true"
+          tabindex="-1"
+          class="cat-tab cat-tab-duplicate"
+          :class="{ 'is-active': activeCategory === 'All' }"
+          @click="selectCategory('All')"
+        >
+          All
+        </button>
+        <button
+          v-for="cat in MENU_CATEGORIES"
+          :key="`${cat}-dup`"
+          type="button"
+          role="tab"
+          aria-hidden="true"
+          tabindex="-1"
+          class="cat-tab cat-tab-duplicate"
+          :class="{ 'is-active': activeCategory === cat }"
+          @click="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
       </div>
     </div>
 
     <!-- Menu Catalog -->
     <div class="container menu-sections">
-      <p class="milk-options-note">{{ MILK_OPTIONS }}</p>
-
       <section
         v-for="cat in visibleCategories"
         :key="cat"
@@ -183,6 +222,7 @@ const itemsByCategory = (cat: MenuCategory) =>
             v-for="item in itemsByCategory(cat)"
             :key="item.id"
             class="product-card"
+            @click="selectedItem = item"
           >
             <div class="product-card-thumb">
               <img
@@ -190,15 +230,42 @@ const itemsByCategory = (cat: MenuCategory) =>
                 :alt="item.name"
                 class="product-card-img"
               />
+              <button
+                type="button"
+                class="share-btn"
+                :aria-label="`Share ${item.name} on WhatsApp`"
+                @click.stop="shareOnWhatsApp(item)"
+              >
+                <svg viewBox="0 0 24 24" class="share-icon" aria-hidden="true">
+                  <path
+                    d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="fav-btn"
+                :class="{ 'is-active': isFavorite(item.id) }"
+                :aria-label="isFavorite(item.id) ? `Remove ${item.name} from favourites` : `Add ${item.name} to favourites`"
+                :aria-pressed="isFavorite(item.id)"
+                @click.stop="toggleFavorite(item.id)"
+              >
+                <svg viewBox="0 0 24 24" class="fav-icon" aria-hidden="true">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    :fill="isFavorite(item.id) ? 'currentColor' : 'none'"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                </svg>
+              </button>
             </div>
             <div class="product-card-body">
               <div class="product-card-top">
                 <h3 class="product-card-name font-serif">{{ item.name }}</h3>
                 <span v-if="item.tag" class="product-card-tag">{{ item.tag }}</span>
               </div>
-              <p v-if="item.description" class="product-card-desc">
-                {{ item.description }}
-              </p>
             </div>
             <span class="product-card-price tabular-nums">
               AED {{ item.price }}
@@ -206,6 +273,51 @@ const itemsByCategory = (cat: MenuCategory) =>
           </article>
         </div>
       </section>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div
+      v-if="selectedItem"
+      class="product-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="selectedItem.name"
+      @click.self="selectedItem = null"
+    >
+      <div class="product-modal">
+        <button
+          type="button"
+          class="product-modal-close"
+          aria-label="Close details"
+          @click="selectedItem = null"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div class="product-modal-media">
+          <img
+            :src="productImages[selectedItem.id] || '/images/menu-drinks.jpg'"
+            :alt="selectedItem.name"
+            class="product-modal-img"
+          />
+        </div>
+        <div class="product-modal-body">
+          <span class="product-modal-cat">{{ selectedItem.category }}</span>
+          <h2 class="product-modal-title font-serif">{{ selectedItem.name }}</h2>
+          <p v-if="selectedItem.description" class="product-modal-desc">
+            {{ selectedItem.description }}
+          </p>
+          <p class="product-modal-price tabular-nums">
+            AED {{ selectedItem.price }}
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -219,7 +331,74 @@ const itemsByCategory = (cat: MenuCategory) =>
 .menu-hero {
   position: relative;
   overflow: hidden;
-  padding: 2.5rem 0 3.5rem;
+  padding: calc(var(--header-height) + 2rem) 0 3rem;
+}
+
+@media (max-width: 767px) {
+  .menu-hero {
+    padding: 0 0 2.25rem;
+  }
+
+  .menu-hero .container {
+    padding-inline: 0;
+  }
+
+  .menu-hero-copy {
+    padding-inline: 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-hero-sub {
+    display: none;
+  }
+
+  .menu-hero-grid {
+    gap: 1.5rem;
+  }
+
+  .menu-hero-visual {
+    order: -1;
+    width: 100%;
+  }
+
+  .menu-hero-visual .curved-photo-frame {
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+    border: none;
+    box-shadow: 0 14px 32px rgba(70, 21, 34, 0.14);
+  }
+
+  .category-bar {
+    overflow: hidden;
+  }
+
+  .category-scroll {
+    justify-content: flex-start;
+    width: max-content;
+    max-width: none;
+    animation: category-marquee 18s linear infinite;
+  }
+
+  .category-bar:hover .category-scroll,
+  .category-bar:active .category-scroll {
+    animation-play-state: paused;
+  }
+
+  .cat-tab-duplicate {
+    display: inline-flex;
+  }
+}
+
+@keyframes category-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .menu-hero-grid {
@@ -322,10 +501,11 @@ const itemsByCategory = (cat: MenuCategory) =>
 .category-scroll {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.65rem;
   overflow-x: auto;
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
   scrollbar-width: none;
 }
 
@@ -333,27 +513,37 @@ const itemsByCategory = (cat: MenuCategory) =>
   display: none;
 }
 
+.cat-tab-duplicate {
+  display: none;
+}
+
 .cat-tab {
   flex-shrink: 0;
-  padding: 0.45rem 1rem;
+  padding: 0.5rem 1.2rem;
   border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
+  border: 1px solid rgba(100, 30, 50, 0.14);
+  background: rgba(255, 255, 255, 0.55);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-muted);
-  transition: all 0.2s var(--ease-editorial);
+  letter-spacing: 0.01em;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-editorial);
 }
 
 .cat-tab:hover {
   color: var(--burgundy);
-  border-color: var(--border-subtle);
+  background: #ffffff;
+  border-color: var(--burgundy);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(100, 30, 50, 0.08);
 }
 
 .cat-tab.is-active {
   background-color: var(--burgundy);
   color: var(--bg-cream);
   border-color: var(--burgundy);
+  box-shadow: 0 6px 16px rgba(100, 30, 50, 0.22);
 }
 
 /* Menu Sections */
@@ -416,10 +606,163 @@ const itemsByCategory = (cat: MenuCategory) =>
 }
 
 .product-card-thumb {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: var(--bg-beige);
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.12);
+}
+
+.fav-btn.is-active {
+  color: var(--burgundy);
+}
+
+.fav-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.share-btn {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.share-btn:hover {
+  transform: scale(1.12);
+}
+
+.share-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.product-card {
+  cursor: pointer;
+}
+
+.product-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 12, 15, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.product-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.product-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-modal-media {
+  width: 100%;
+  max-height: 60vh;
+  background: var(--bg-beige);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-modal-img {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+}
+
+.product-modal-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.product-modal-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.product-modal-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--text-dark);
+}
+
+.product-modal-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.product-modal-price {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0;
 }
 
 .product-card-img {

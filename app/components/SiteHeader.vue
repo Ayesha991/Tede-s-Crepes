@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CAFE_INFO } from '~/data/cafe'
+import { useFavorites } from '~/composables/useFavorites'
+
+const { favoriteCount } = useFavorites()
 
 const route = useRoute()
 const isScrolled = ref(false)
@@ -12,6 +15,7 @@ const isTransparent = computed(() => isHeroRoute.value && !isScrolled.value && !
 
 const desktopLinks = [
   { label: 'Menu', to: '/menu' },
+  { label: 'Favourites', to: '/favourites' },
   { label: 'Find Us', to: '/#find-us' }
 ]
 
@@ -61,6 +65,12 @@ watch(
           active-class="is-active"
         >
           {{ link.label }}
+          <span
+            v-if="link.to === '/favourites' && favoriteCount > 0"
+            class="fav-nav-badge tabular-nums"
+          >
+            {{ favoriteCount }}
+          </span>
         </NuxtLink>
       </nav>
 
@@ -228,6 +238,24 @@ watch(
   color: var(--text-dark);
   padding: 0.25rem 0;
   transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fav-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background-color: var(--burgundy);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .nav-link::after {

@@ -14,13 +14,15 @@ export type MenuCategory =
   | 'Matcha'
   | 'Chocolate & Shakes'
   | 'Refreshers'
+  | 'Delicacies'
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Hot Coffee',
   'Iced Coffee',
   'Matcha',
   'Chocolate & Shakes',
-  'Refreshers'
+  'Refreshers',
+  'Delicacies'
 ]
 
 export const MILK_OPTIONS =
@@ -217,6 +219,47 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Tropical Passion Fizz',
     price: 25,
     category: 'Refreshers'
+  },
+
+  // Delicacies
+  {
+    id: 'chocolate-chips-cookie',
+    name: 'Chocolate chips cookie',
+    price: 13,
+    category: 'Delicacies'
+  },
+  {
+    id: 'kinder-cookie',
+    name: 'Kinder cookie',
+    price: 13,
+    category: 'Delicacies'
+  },
+  {
+    id: 'molten-cookie-vanilla-ice-cream',
+    name: 'Molten cookie and vanilla ice cream',
+    price: 25,
+    category: 'Delicacies'
+  },
+  {
+    id: 'crepes',
+    name: 'Crepes',
+    description: 'Toppings: Nutella, pistachio, kinder, lotus, white chocolate.',
+    price: 25,
+    category: 'Delicacies'
+  },
+  {
+    id: 'mini-pancakes',
+    name: 'Mini pancakes',
+    description:
+      'Toppings of your choice: Nutella, kinder, pistachio, lotus, white chocolate.',
+    price: 25,
+    category: 'Delicacies'
+  },
+  {
+    id: 'strawberry-chocolate',
+    name: 'Strawberry chocolate',
+    price: 30,
+    category: 'Delicacies'
   }
 ]
 

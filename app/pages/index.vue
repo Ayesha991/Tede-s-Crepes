@@ -4,28 +4,28 @@ import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS } from '~/data/caf
 
 const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
   'Hot Coffee': {
-    image:
-      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80',
+    image: '/images/coffees/Cappuccino.jpeg',
     subtitle: 'Espresso & Hand-Pours'
   },
   'Iced Coffee': {
-    image:
-      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80',
+    image: '/images/iced latte/iced latte.jpeg',
     subtitle: 'Cold Brew & Shaken'
   },
   Matcha: {
-    image:
-      'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80',
+    image: '/images/matcha/classic matcha.jpeg',
     subtitle: 'Ceremonial Uji Grade'
   },
   'Chocolate & Shakes': {
-    image:
-      'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
+    image: '/images/hot chocolate/hot chocolate.jpeg',
     subtitle: 'Artisan Cocoa & House Shakes'
   },
   Refreshers: {
     image: '/images/refreshers/fresh fusion.jpeg',
     subtitle: 'Sparkling & Fruity'
+  },
+  Delicacies: {
+    image: '/images/delicacies/Crepes.jpeg',
+    subtitle: 'Cookies, Crepes & Sweets'
   }
 }
 
@@ -178,7 +178,7 @@ onMounted(() => {
     <section id="categories" class="category-ribbon reveal">
       <div class="container medallion-viewport">
         <div class="medallion-strip">
-          <template v-for="(cat, idx) in MENU_CATEGORIES" :key="cat">
+          <template v-for="(cat, idx) in [...MENU_CATEGORIES, ...MENU_CATEGORIES]" :key="`${cat}-${idx}`">
             <NuxtLink
               :to="`/menu?category=${encodeURIComponent(cat)}`"
               class="medallion"
@@ -229,7 +229,6 @@ onMounted(() => {
             </NuxtLink>
 
             <div
-              v-if="idx < MENU_CATEGORIES.length - 1"
               class="medallion-ornament"
               aria-hidden="true"
             >
@@ -555,21 +554,6 @@ onMounted(() => {
     display: block;
   }
 
-  .medallion-viewport {
-    overflow: visible;
-    padding-inline: 32px;
-  }
-
-  .medallion-strip {
-    width: 100%;
-    justify-content: space-between;
-    animation: none;
-  }
-
-  .medallion-duplicate {
-    display: none;
-  }
-
   .hero {
     min-height: 100vh;
   }
@@ -632,19 +616,10 @@ onMounted(() => {
 
 @keyframes medallion-marquee {
   0% {
-    transform: translateX(0);
-  }
-  100% {
     transform: translateX(-50%);
   }
-}
-
-@keyframes medallion-marquee {
-  0% {
-    transform: translateX(0);
-  }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
 }
 
@@ -722,27 +697,6 @@ onMounted(() => {
 }
 
 @media (min-width: 1024px) {
-  .medallion-viewport {
-    overflow: visible;
-    padding-inline: 56px;
-  }
-
-  .medallion-strip {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    animation: none;
-  }
-
-  .medallion {
-    animation: none;
-  }
-
-  .medallion-duplicate {
-    display: none;
-  }
-
   .medallion-ornament {
     display: flex;
     align-items: center;
