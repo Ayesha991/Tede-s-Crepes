@@ -37,50 +37,37 @@ const visibleCategories = computed(() => {
 })
 
 const productImages: Record<string, string> = {
-  espresso:
-    'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=500&q=80',
-  americano:
-    'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=500&q=80',
-  cappuccino:
-    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80',
-  latte:
-    'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80',
-  'spanish-latte':
-    'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80',
-  cortado:
-    'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80',
-  'spanish-cortado':
-    'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80',
+  espresso: '/images/coffees/espresso.jpeg',
+  americano: '/images/coffees/Hot americano.jpeg',
+  cappuccino: '/images/coffees/Cappuccino.jpeg',
+  latte: '/images/hot chocolate/hot chocolate.jpeg',
+  'spanish-latte': '/images/hot chocolate/hot chocolate.jpeg',
+  'caramel-latte': '/images/hot chocolate/hot chocolate.jpeg',
+  'vanilla-latte': '/images/hot chocolate/hot chocolate.jpeg',
+  cortado: '/images/cortado/cortado.jpeg',
+  'spanish-cortado': '/images/cortado/cortado.jpeg',
   'flat-white':
     'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80',
-  macchiato:
-    'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=500&q=80',
-  v60:
-    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80',
-  'iced-americano':
-    'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=500&q=80',
-  'iced-latte':
-    'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80',
-  'iced-spanish-latte':
-    'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80',
-  'iced-vanilla-latte':
-    'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=500&q=80',
-  'iced-caramel-latte':
-    'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=500&q=80',
+  piccolo: '/images/coffees/Piccolo.jpeg',
+  macchiato: '/images/matcha/macchiato.jpeg',
+  v60: '/images/coffees/v60.jpeg',
+  'v60-tobacco': '/images/coffees/v60.jpeg',
+  'v60-strawberry-passion': '/images/coffees/v60.jpeg',
+  'v60-strawberry-hibiscus': '/images/coffees/v60.jpeg',
+  'iced-americano': '/images/iced latte/iced americano.jpeg',
+  'iced-latte': '/images/iced latte/iced latte.jpeg',
+  'iced-spanish-latte': '/images/iced latte/iced latte.jpeg',
+  'iced-vanilla-latte': '/images/iced latte/iced latte.jpeg',
+  'iced-caramel-latte': '/images/iced latte/iced latte.jpeg',
   'iced-spanish-cortado':
     'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80',
-  'classic-matcha':
-    'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80',
-  'strawberry-matcha':
-    'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=500&q=80',
-  'mango-matcha':
-    'https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=500&q=80',
+  'classic-matcha': '/images/matcha/classic matcha.jpeg',
+  'strawberry-matcha': '/images/matcha/strawberry matcha.jpeg',
+  'mango-matcha': '/images/matcha/mango matcha.jpeg',
   'passion-fruit-matcha':
     'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
-  'vanilla-matcha':
-    'https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=500&q=80',
-  'hot-chocolate':
-    'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=500&q=80',
+  'vanilla-matcha': '/images/matcha/vanilla matcha.jpeg',
+  'hot-chocolate': '/images/hot chocolate/hot chocolate.jpeg',
   'lotus-milkshake':
     'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
   'oreo-milkshake':

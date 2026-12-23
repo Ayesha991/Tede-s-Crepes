@@ -28,8 +28,8 @@ export const MILK_OPTIONS =
 
 export const MENU_ITEMS: MenuItem[] = [
   // Hot Coffee
-  { id: 'espresso', name: 'Espresso', price: 13, category: 'Hot Coffee' },
-  { id: 'americano', name: 'Americano', price: 15, category: 'Hot Coffee' },
+  { id: 'espresso', name: 'Espresso', price: 15, category: 'Hot Coffee' },
+  { id: 'americano', name: 'Hot americano', price: 18, category: 'Hot Coffee' },
   {
     id: 'cappuccino',
     name: 'Cappuccino',
@@ -37,15 +37,17 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Hot Coffee',
     featured: true
   },
-  { id: 'latte', name: 'Latte', price: 20, category: 'Hot Coffee' },
+  { id: 'latte', name: 'Latte', price: 22, category: 'Hot Coffee' },
   {
     id: 'spanish-latte',
     name: 'Spanish latte',
-    price: 22,
+    price: 24,
     category: 'Hot Coffee',
     tag: 'Signature',
     featured: true
   },
+  { id: 'caramel-latte', name: 'Caramel latte', price: 24, category: 'Hot Coffee' },
+  { id: 'vanilla-latte', name: 'Vanilla latte', price: 24, category: 'Hot Coffee' },
   { id: 'cortado', name: 'Cortado', price: 20, category: 'Hot Coffee' },
   {
     id: 'spanish-cortado',
@@ -54,7 +56,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Hot Coffee'
   },
   { id: 'flat-white', name: 'Flat white', price: 20, category: 'Hot Coffee' },
-  { id: 'macchiato', name: 'Macchiato', price: 15, category: 'Hot Coffee' },
+  { id: 'piccolo', name: 'Piccolo', price: 20, category: 'Hot Coffee' },
+  { id: 'macchiato', name: 'Macchiato', price: 18, category: 'Hot Coffee' },
   {
     id: 'v60',
     name: 'V60',
@@ -64,6 +67,27 @@ export const MENU_ITEMS: MenuItem[] = [
     tag: 'Signature',
     featured: true
   },
+  {
+    id: 'v60-tobacco',
+    name: 'V60 — Tobacco',
+    description: 'Hand-poured filter coffee.',
+    price: 32,
+    category: 'Hot Coffee'
+  },
+  {
+    id: 'v60-strawberry-passion',
+    name: 'V60 — Strawberry & Passion Fruit',
+    description: 'Hand-poured filter coffee.',
+    price: 32,
+    category: 'Hot Coffee'
+  },
+  {
+    id: 'v60-strawberry-hibiscus',
+    name: 'V60 — Strawberry & Hibiscus',
+    description: 'Hand-poured filter coffee.',
+    price: 32,
+    category: 'Hot Coffee'
+  },
 
   // Iced Coffee
   {
@@ -72,11 +96,11 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 15,
     category: 'Iced Coffee'
   },
-  { id: 'iced-latte', name: 'Iced latte', price: 20, category: 'Iced Coffee' },
+  { id: 'iced-latte', name: 'Iced latte', price: 22, category: 'Iced Coffee' },
   {
     id: 'iced-spanish-latte',
     name: 'Iced Spanish latte',
-    price: 22,
+    price: 24,
     category: 'Iced Coffee',
     tag: 'Signature',
     featured: true
@@ -104,7 +128,7 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'classic-matcha',
     name: 'Classic matcha',
-    price: 27,
+    price: 29,
     category: 'Matcha'
   },
   {
