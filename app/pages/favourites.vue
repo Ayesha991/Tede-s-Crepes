@@ -24,8 +24,7 @@ const productImages: Record<string, string> = {
   'vanilla-latte': '/images/hot chocolate/hot chocolate.jpeg',
   cortado: '/images/cortado/cortado.jpeg',
   'spanish-cortado': '/images/cortado/cortado.jpeg',
-  'flat-white':
-    'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80',
+  'flat-white': '/images/coffees/flat white.jpg',
   piccolo: '/images/coffees/Piccolo.jpeg',
   macchiato: '/images/matcha/macchiato.jpeg',
   v60: '/images/coffees/v60.jpeg',
@@ -50,8 +49,7 @@ const productImages: Record<string, string> = {
     'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
   'oreo-milkshake':
     'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80',
-  'vanilla-milkshake':
-    'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80',
+  'vanilla-milkshake': '/images/vanilla milkshake.jpg',
   'chocolate-milkshake':
     'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80',
   'strawberry-milkshake':
