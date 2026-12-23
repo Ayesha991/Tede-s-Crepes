@@ -73,9 +73,6 @@ const productImages: Record<string, string> = {
     <div class="container">
       <header class="fav-header">
         <h1 class="fav-title font-serif">Your Favourites</h1>
-        <p class="fav-sub">
-          Items you’ve saved from the menu. Tap the heart on any item to add or remove it.
-        </p>
       </header>
 
       <div v-if="favoriteItems.length === 0" class="fav-empty">
