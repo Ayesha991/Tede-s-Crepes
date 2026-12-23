@@ -93,7 +93,7 @@ const handleSubmit = () => {
           <div class="map-embed-wrap">
             <iframe
               title="Teddy’s Crepes Location"
-              src="https://www.google.com/maps?q=Nad+al+Sheba+1+Dubai&output=embed"
+              src="https://www.google.com/maps?q=Teddy's+Crepes+Nad+al+Sheba+1+Dubai&output=embed"
               class="map-embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
