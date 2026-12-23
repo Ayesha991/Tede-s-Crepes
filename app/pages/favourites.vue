@@ -2,8 +2,10 @@
 import { ref } from 'vue'
 import type { MenuItem } from '~/data/cafe'
 import { useFavorites } from '~/composables/useFavorites'
+import { useLocale } from '~/composables/useLocale'
 
 const { favoriteItems, isFavorite, toggleFavorite } = useFavorites()
+const { t, tCategory, tItemName, tItemDesc } = useLocale()
 const selectedItem = ref<MenuItem | null>(null)
 
 const shareOnWhatsApp = (item: { name: string; price: number }) => {
@@ -72,13 +74,13 @@ const productImages: Record<string, string> = {
   <div class="favourites-page">
     <div class="container">
       <header class="fav-header">
-        <h1 class="fav-title font-serif">Your Favourites</h1>
+        <h1 class="fav-title font-serif">{{ t('Your Favourites', 'المفضلة') }}</h1>
       </header>
 
       <div v-if="favoriteItems.length === 0" class="fav-empty">
-        <p class="fav-empty-text">You haven’t added any favourites yet.</p>
+        <p class="fav-empty-text">{{ t('You haven’t added any favourites yet.', 'لم تقم بإضافة أي منتجات إلى المفضلة بعد.') }}</p>
         <NuxtLink to="/menu" class="btn-primary">
-          Explore Menu <span aria-hidden="true">→</span>
+          {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
 
@@ -127,12 +129,12 @@ const productImages: Record<string, string> = {
           </div>
           <div class="product-card-body">
             <div class="product-card-top">
-              <h3 class="product-card-name font-serif">{{ item.name }}</h3>
+              <h3 class="product-card-name font-serif">{{ tItemName(item.id, item.name) }}</h3>
               <span v-if="item.tag" class="product-card-tag">{{ item.tag }}</span>
             </div>
           </div>
           <span class="product-card-price tabular-nums">
-            AED {{ item.price }}
+            {{ t('AED', 'د.إ') }} {{ item.price }}
           </span>
         </article>
       </div>
@@ -171,13 +173,13 @@ const productImages: Record<string, string> = {
           />
         </div>
         <div class="product-modal-body">
-          <span class="product-modal-cat">{{ selectedItem.category }}</span>
-          <h2 class="product-modal-title font-serif">{{ selectedItem.name }}</h2>
+          <span class="product-modal-cat">{{ tCategory(selectedItem.category) }}</span>
+          <h2 class="product-modal-title font-serif">{{ tItemName(selectedItem.id, selectedItem.name) }}</h2>
           <p v-if="selectedItem.description" class="product-modal-desc">
-            {{ selectedItem.description }}
+            {{ tItemDesc(selectedItem.id, selectedItem.description) }}
           </p>
           <p class="product-modal-price tabular-nums">
-            AED {{ selectedItem.price }}
+            {{ t('AED', 'د.إ') }} {{ selectedItem.price }}
           </p>
         </div>
       </div>

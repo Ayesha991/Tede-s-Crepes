@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { CAFE_INFO } from '~/data/cafe'
+import { useLocale } from '~/composables/useLocale'
+
+const { t } = useLocale()
 </script>
 
 <template>
@@ -13,8 +16,8 @@ import { CAFE_INFO } from '~/data/cafe'
       <div class="footer-col">
         <p class="footer-heading">Navigation</p>
         <ul class="footer-links">
-          <li><NuxtLink to="/menu">Menu</NuxtLink></li>
-          <li><NuxtLink to="/#find-us">Find Us</NuxtLink></li>
+          <li><NuxtLink to="/menu">{{ t('Menu', 'القائمة') }}</NuxtLink></li>
+          <li><NuxtLink to="/#find-us">{{ t('Find Us', 'موقعنا') }}</NuxtLink></li>
         </ul>
       </div>
 
@@ -44,7 +47,7 @@ import { CAFE_INFO } from '~/data/cafe'
     </div>
 
     <div class="container footer-bottom">
-      <p>© {{ new Date().getFullYear() }} {{ CAFE_INFO.name }}. All rights reserved.</p>
+      <p>© {{ new Date().getFullYear() }} {{ CAFE_INFO.name }}. {{ t('All rights reserved.', 'جميع الحقوق محفوظة.') }}</p>
     </div>
   </footer>
 </template>

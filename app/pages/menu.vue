@@ -3,8 +3,10 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS, type MenuCategory, type MenuItem } from '~/data/cafe'
 import { useFavorites } from '~/composables/useFavorites'
+import { useLocale } from '~/composables/useLocale'
 
 const { isFavorite, toggleFavorite } = useFavorites()
+const { t, tCategory, tItemName, tItemDesc } = useLocale()
 const selectedItem = ref<MenuItem | null>(null)
 
 const route = useRoute()
@@ -112,8 +114,14 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
       <div class="container menu-hero-grid">
         <div class="menu-hero-copy">
           <h1 class="menu-hero-title font-serif">
-            Unwrap<br />
-            the <em>Sweetness</em>
+            <template v-if="t('en', 'ar') === 'ar'">
+              تذوّق<br />
+              <em>الحلاوة</em>
+            </template>
+            <template v-else>
+              Unwrap<br />
+              the <em>Sweetness</em>
+            </template>
             <svg viewBox="0 0 28 28" class="title-spark" aria-hidden="true">
               <path
                 d="M6 20 L14 6 M13 22 L24 13 M16 25 L26 22"
@@ -124,10 +132,10 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
             </svg>
           </h1>
           <p class="menu-hero-sub">
-            Specialty coffee, matcha, and signature shakes crafted to make your day sweeter.
+            {{ t('Specialty coffee, matcha, and signature shakes crafted to make your day sweeter.', 'قهوة مختصة، ماتشا، وميلك شيك مميز مُعدّ لإسعاد يومك.') }}
           </p>
           <a href="#menu-catalog" class="btn-primary menu-hero-btn">
-            Explore Menu <span aria-hidden="true">→</span>
+            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -162,7 +170,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           :class="{ 'is-active': activeCategory === 'All' }"
           @click="selectCategory('All')"
         >
-          All
+          {{ t('All', 'الكل') }}
         </button>
         <button
           v-for="cat in MENU_CATEGORIES"
@@ -174,7 +182,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           :class="{ 'is-active': activeCategory === cat }"
           @click="selectCategory(cat)"
         >
-          {{ cat }}
+          {{ tCategory(cat) }}
         </button>
         <button
           type="button"
@@ -185,7 +193,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           :class="{ 'is-active': activeCategory === 'All' }"
           @click="selectCategory('All')"
         >
-          All
+          {{ t('All', 'الكل') }}
         </button>
         <button
           v-for="cat in MENU_CATEGORIES"
@@ -198,7 +206,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           :class="{ 'is-active': activeCategory === cat }"
           @click="selectCategory(cat)"
         >
-          {{ cat }}
+          {{ tCategory(cat) }}
         </button>
       </div>
     </div>
@@ -211,9 +219,9 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
         class="menu-section"
       >
         <div class="menu-section-head">
-          <h2 class="menu-section-title font-serif">{{ cat }}</h2>
+          <h2 class="menu-section-title font-serif">{{ tCategory(cat) }}</h2>
           <span class="menu-section-count tabular-nums">
-            {{ itemsByCategory(cat).length }} items
+            {{ itemsByCategory(cat).length }} {{ t('items', 'أصناف') }}
           </span>
         </div>
 
@@ -263,12 +271,12 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
             </div>
             <div class="product-card-body">
               <div class="product-card-top">
-                <h3 class="product-card-name font-serif">{{ item.name }}</h3>
+                <h3 class="product-card-name font-serif">{{ tItemName(item.id, item.name) }}</h3>
                 <span v-if="item.tag" class="product-card-tag">{{ item.tag }}</span>
               </div>
             </div>
             <span class="product-card-price tabular-nums">
-              AED {{ item.price }}
+              {{ t('AED', 'د.إ') }} {{ item.price }}
             </span>
           </article>
         </div>
@@ -308,13 +316,13 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           />
         </div>
         <div class="product-modal-body">
-          <span class="product-modal-cat">{{ selectedItem.category }}</span>
-          <h2 class="product-modal-title font-serif">{{ selectedItem.name }}</h2>
+          <span class="product-modal-cat">{{ tCategory(selectedItem.category) }}</span>
+          <h2 class="product-modal-title font-serif">{{ tItemName(selectedItem.id, selectedItem.name) }}</h2>
           <p v-if="selectedItem.description" class="product-modal-desc">
-            {{ selectedItem.description }}
+            {{ tItemDesc(selectedItem.id, selectedItem.description) }}
           </p>
           <p class="product-modal-price tabular-nums">
-            AED {{ selectedItem.price }}
+            {{ t('AED', 'د.إ') }} {{ selectedItem.price }}
           </p>
         </div>
       </div>
@@ -380,6 +388,19 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
     width: max-content;
     max-width: none;
     animation: category-marquee 18s linear infinite;
+  }
+
+  [dir='rtl'] .category-scroll {
+    animation-name: category-marquee-rtl;
+  }
+
+  @keyframes category-marquee-rtl {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(50%);
+    }
   }
 
   .category-bar:hover .category-scroll,

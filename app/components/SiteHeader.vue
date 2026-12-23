@@ -3,8 +3,10 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { CAFE_INFO } from '~/data/cafe'
 import { useFavorites } from '~/composables/useFavorites'
+import { useLocale } from '~/composables/useLocale'
 
 const { favoriteCount } = useFavorites()
+const { locale, toggleLocale, t } = useLocale()
 
 const route = useRoute()
 const isScrolled = ref(false)
@@ -13,11 +15,11 @@ const isHeroRoute = computed(() => route.path === '/')
 const isMenuHero = computed(() => route.path === '/menu' && !isScrolled.value && !isMobileOpen.value)
 const isTransparent = computed(() => isHeroRoute.value && !isScrolled.value && !isMobileOpen.value)
 
-const desktopLinks = [
-  { label: 'Menu', to: '/menu' },
-  { label: 'Favourites', to: '/favourites' },
-  { label: 'Find Us', to: '/#find-us' }
-]
+const desktopLinks = computed(() => [
+  { label: t('Menu', 'القائمة'), to: '/menu' },
+  { label: t('Favourites', 'المفضلة'), to: '/favourites' },
+  { label: t('Find Us', 'موقعنا'), to: '/#find-us' }
+])
 
 const mobileLinks = [
   { label: 'Menu', to: '/menu' },
@@ -75,6 +77,15 @@ watch(
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle-btn"
+          :aria-label="locale === 'en' ? 'Switch to Arabic' : 'Switch to English'"
+          @click="toggleLocale"
+        >
+          {{ locale === 'en' ? 'عربي' : 'EN' }}
+        </button>
+
         <a
           :href="CAFE_INFO.whatsappUrl"
           target="_blank"
@@ -123,7 +134,7 @@ watch(
           <rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
           <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         </svg>
-        <span class="center-menu-label">MENU</span>
+        <span class="center-menu-label">{{ t('MENU', 'القائمة') }}</span>
       </NuxtLink>
 
       <NuxtLink to="/favourites" class="bottom-icon-link" aria-label="Favourites">
@@ -137,20 +148,14 @@ watch(
         </svg>
       </NuxtLink>
 
-      <a
-        :href="CAFE_INFO.whatsappUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bottom-icon-link"
-        aria-label="Order on WhatsApp"
+      <button
+        type="button"
+        class="bottom-icon-link bottom-lang-btn"
+        :aria-label="locale === 'en' ? 'Switch to Arabic' : 'Switch to English'"
+        @click="toggleLocale"
       >
-        <svg viewBox="0 0 24 24" class="nav-svg">
-          <path
-            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.85 11.85 0 0 0 5.76 1.47h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zm-8.46 18.33h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.91-9.89 9.91zm5.43-7.42c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"
-            fill="currentColor"
-          />
-        </svg>
-      </a>
+        <span class="bottom-lang-text">{{ locale === 'en' ? 'عربي' : 'EN' }}</span>
+      </button>
     </nav>
 
   <!-- Floating WhatsApp Button -->
@@ -305,6 +310,39 @@ watch(
   gap: 0.75rem;
 }
 
+.lang-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 30, 50, 0.25);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--burgundy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  background: var(--burgundy);
+  color: var(--bg-cream);
+  border-color: var(--burgundy);
+}
+
+.bottom-lang-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.bottom-lang-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
 .header-cta {
   display: none;
   padding: 0.55rem 1.35rem;
@@ -450,6 +488,9 @@ watch(
     display: flex;
   }
   .header-cta {
+    display: inline-flex;
+  }
+  .lang-toggle-btn {
     display: inline-flex;
   }
   .mobile-bottom-nav {

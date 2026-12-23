@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS } from '~/data/cafe'
+import { useLocale } from '~/composables/useLocale'
+
+const { isAr, t, tCategory, tItemName } = useLocale()
 
 const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
   'Hot Coffee': {
@@ -141,6 +144,7 @@ onMounted(() => {
           src="/images/hero-latte.jpg"
           alt="Latte art in a warm ceramic cup at Teddy’s Crepes"
           class="hero-bg-img"
+          :class="{ 'is-rtl': isAr }"
         />
         <div class="hero-scrim" aria-hidden="true" />
       </div>
@@ -148,13 +152,19 @@ onMounted(() => {
       <div class="container hero-content">
         <p class="hero-eyebrow">{{ CAFE_INFO.name }}</p>
         <h1 class="hero-title font-serif">
-          A cozy <em>escape</em><br />
-          in every bite.
+          <template v-if="t('en', 'ar') === 'ar'">
+            ملاذ <em>دافئ</em><br />
+            في كل لقمة.
+          </template>
+          <template v-else>
+            A cozy <em>escape</em><br />
+            in every bite.
+          </template>
         </h1>
-        <p class="hero-subtitle">Crepes. Coffee. Calm.</p>
+        <p class="hero-subtitle">{{ t('Crepes. Coffee. Calm.', 'كريب. قهوة. هدوء.') }}</p>
         <div class="hero-actions">
           <NuxtLink to="/menu" class="btn-primary hero-pill-btn">
-            Explore Menu <span aria-hidden="true">→</span>
+            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>
       </div>
@@ -201,7 +211,7 @@ onMounted(() => {
                       startOffset="50%"
                       text-anchor="middle"
                     >
-                      {{ cat.toUpperCase() }}
+                      {{ tCategory(cat).toUpperCase() }}
                     </textPath>
                   </text>
                   <path
@@ -224,7 +234,7 @@ onMounted(() => {
               </div>
 
               <span class="medallion-count tabular-nums">
-                {{ countByCategory(cat) }} Drinks
+                {{ countByCategory(cat) }} {{ t('Drinks', 'أصناف') }}
               </span>
             </NuxtLink>
 
@@ -262,10 +272,10 @@ onMounted(() => {
       <div class="container">
         <div class="featured-header">
           <div>
-            <p class="eyebrow">From The Bar</p>
-            <h2 class="section-title font-serif">Featured Menu</h2>
+            <p class="eyebrow">{{ t('From The Bar', 'من البار') }}</p>
+            <h2 class="section-title font-serif">{{ t('Featured Menu', 'القائمة المميزة') }}</h2>
           </div>
-          <NuxtLink to="/menu" class="btn-outline featured-explore-btn">Explore Menu</NuxtLink>
+          <NuxtLink to="/menu" class="btn-outline featured-explore-btn">{{ t('Explore Menu', 'استكشف القائمة') }}</NuxtLink>
         </div>
 
         <div class="featured-cards-row">
@@ -281,10 +291,10 @@ onMounted(() => {
                   class="featured-cat-img"
                 />
               </div>
-              <h3 class="featured-cat-title font-serif">{{ item.name }}</h3>
-              <p class="featured-cat-sub">{{ item.category }}</p>
+              <h3 class="featured-cat-title font-serif">{{ tItemName(item.id, item.name) }}</h3>
+              <p class="featured-cat-sub">{{ tCategory(item.category) }}</p>
               <span class="featured-cat-pill tabular-nums">
-                AED {{ item.price }}
+                {{ t('AED', 'د.إ') }} {{ item.price }}
               </span>
             </NuxtLink>
 
@@ -313,10 +323,10 @@ onMounted(() => {
     <section class="favourites-section container reveal">
       <div class="featured-header">
         <div>
-          <p class="eyebrow">Curated</p>
-          <h2 class="section-title font-serif">Favourites</h2>
+          <p class="eyebrow">{{ t('Curated', 'مختاراتنا') }}</p>
+          <h2 class="section-title font-serif">{{ t('Favourites', 'المفضلة') }}</h2>
         </div>
-        <NuxtLink to="/menu" class="btn-outline featured-explore-btn">Explore Menu →</NuxtLink>
+        <NuxtLink to="/menu" class="btn-outline featured-explore-btn">{{ t('Explore Menu', 'استكشف القائمة') }} →</NuxtLink>
       </div>
 
       <div class="favourites-grid">
@@ -333,10 +343,10 @@ onMounted(() => {
             />
           </div>
           <div class="fav-body">
-            <h3 class="fav-name font-serif">{{ item.name }}</h3>
-            <p class="fav-cat">{{ item.category }}</p>
+            <h3 class="fav-name font-serif">{{ tItemName(item.id, item.name) }}</h3>
+            <p class="fav-cat">{{ tCategory(item.category) }}</p>
           </div>
-          <span class="fav-price tabular-nums">AED {{ item.price }}</span>
+          <span class="fav-price tabular-nums">{{ t('AED', 'د.إ') }} {{ item.price }}</span>
         </article>
       </div>
     </section>
@@ -345,16 +355,16 @@ onMounted(() => {
     <section id="find-us" class="location-section container reveal">
       <div class="location-card">
         <div class="location-copy">
-          <p class="eyebrow">Find Us</p>
-          <h2 class="section-title font-serif">Visit {{ CAFE_INFO.name }}</h2>
+          <p class="eyebrow">{{ t('Find Us', 'موقعنا') }}</p>
+          <h2 class="section-title font-serif">{{ t(`Visit ${CAFE_INFO.name}`, `زوروا ${CAFE_INFO.name}`) }}</h2>
           <p class="location-address">
-            {{ CAFE_INFO.address }}<br />
-            {{ CAFE_INFO.city }}
+            {{ t(CAFE_INFO.address, 'ند الشبا 1') }}<br />
+            {{ t(CAFE_INFO.city, 'دبي، الإمارات العربية المتحدة') }}
           </p>
 
           <div class="location-hours">
             <div v-for="h in CAFE_INFO.hours" :key="h.days" class="hour-row">
-              <span>{{ h.days }}</span>
+              <span>{{ t(h.days, h.days === 'Monday – Friday' ? 'الإثنين – الجمعة' : 'السبت – الأحد') }}</span>
               <span class="tabular-nums">{{ h.time }}</span>
             </div>
           </div>
@@ -453,6 +463,10 @@ onMounted(() => {
   height: 100%;
   object-fit: cover;
   object-position: 65% center;
+}
+
+.hero-bg-img.is-rtl {
+  transform: scaleX(-1);
 }
 
 .hero-scrim {
@@ -598,6 +612,19 @@ onMounted(() => {
   gap: 1.5rem;
   width: max-content;
   animation: medallion-marquee 18s linear infinite;
+}
+
+[dir='rtl'] .medallion-strip {
+  animation-name: medallion-marquee-rtl;
+}
+
+@keyframes medallion-marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
 }
 
 .medallion-viewport:hover .medallion-strip,
