@@ -1382,7 +1382,7 @@ onMounted(() => {
 
 .fav-thumb {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: var(--bg-beige);
 }
