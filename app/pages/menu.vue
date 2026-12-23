@@ -81,9 +81,9 @@ const productImages: Record<string, string> = {
   'vanilla-milkshake':
     'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80',
   'chocolate-milkshake':
-    'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80',
-  'strawberry-milkshake':
     'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=500&q=80',
+  'strawberry-milkshake':
+    'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80',
   'fresh-fusion': '/images/refreshers/fresh fusion.jpeg',
   'galaxy-fizz': '/images/refreshers/galaxy fizz.jpeg',
   'strawberry-mint-fizz': '/images/refreshers/strawberry mint fizz.jpeg',
