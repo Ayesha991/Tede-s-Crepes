@@ -137,8 +137,8 @@ onMounted(() => {
     <section class="hero">
       <div class="hero-bg">
         <img
-          src="/images/hero-latte.jpg"
-          alt="Latte art in a warm ceramic cup at Teddy’s Crepes"
+          src="/images/home-hero.jpeg"
+          alt="Teddy’s Crepes hero"
           class="hero-bg-img"
           :class="{ 'is-rtl': isAr }"
         />
@@ -405,8 +405,8 @@ onMounted(() => {
 
         <div class="location-media">
           <img
-            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1100&q=85"
-            alt="Café storefront placeholder"
+            src="/images/cafe.jpeg"
+            alt="Teddy’s Crepes café"
             class="location-img"
           />
         </div>

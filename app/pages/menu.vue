@@ -136,8 +136,8 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
         <div class="menu-hero-visual">
           <div class="curved-photo-frame">
             <img
-              src="/images/menu-drinks.jpg"
-              alt="Signature iced strawberry matcha and iced Spanish latte at Teddy’s Crepes"
+              src="/images/menu-hero.jpeg"
+              alt="Teddy’s Crepes menu hero"
               class="curved-photo"
             />
             <div class="bars-reveal" aria-hidden="true">
