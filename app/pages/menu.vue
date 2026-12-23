@@ -69,8 +69,7 @@ const productImages: Record<string, string> = {
   'classic-matcha': '/images/matcha/classic matcha.jpeg',
   'strawberry-matcha': '/images/matcha/strawberry matcha.jpeg',
   'mango-matcha': '/images/matcha/mango matcha.jpeg',
-  'passion-fruit-matcha':
-    'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
+  'passion-fruit-matcha': '/images/matcha/passion fruit matcha.jpg',
   'vanilla-matcha': '/images/matcha/vanilla matcha.jpeg',
   'hot-chocolate': '/images/hot chocolate/hot chocolate.jpeg',
   'lotus-milkshake':
