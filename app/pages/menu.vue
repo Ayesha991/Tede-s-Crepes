@@ -135,7 +135,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
             {{ t('Specialty coffee, matcha, and signature shakes crafted to make your day sweeter.', 'قهوة مختصة، ماتشا، وميلك شيك مميز مُعدّ لإسعاد يومك.') }}
           </p>
           <a href="#menu-catalog" class="btn-primary menu-hero-btn">
-            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
+            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">{{ t('→', '←') }}</span>
           </a>
         </div>
 

@@ -80,7 +80,7 @@ const productImages: Record<string, string> = {
       <div v-if="favoriteItems.length === 0" class="fav-empty">
         <p class="fav-empty-text">{{ t('You haven’t added any favourites yet.', 'لم تقم بإضافة أي منتجات إلى المفضلة بعد.') }}</p>
         <NuxtLink to="/menu" class="btn-primary">
-          {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
+          {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">{{ t('→', '←') }}</span>
         </NuxtLink>
       </div>
 

@@ -164,7 +164,7 @@ onMounted(() => {
         <p class="hero-subtitle">{{ t('Crepes. Coffee. Calm.', 'كريب. قهوة. هدوء.') }}</p>
         <div class="hero-actions">
           <NuxtLink to="/menu" class="btn-primary hero-pill-btn">
-            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">→</span>
+            {{ t('Explore Menu', 'استكشف القائمة') }} <span aria-hidden="true">{{ t('→', '←') }}</span>
           </NuxtLink>
         </div>
       </div>
@@ -326,7 +326,7 @@ onMounted(() => {
           <p class="eyebrow">{{ t('Curated', 'مختاراتنا') }}</p>
           <h2 class="section-title font-serif">{{ t('Favourites', 'المفضلة') }}</h2>
         </div>
-        <NuxtLink to="/menu" class="btn-outline featured-explore-btn">{{ t('Explore Menu', 'استكشف القائمة') }} →</NuxtLink>
+        <NuxtLink to="/menu" class="btn-outline featured-explore-btn">{{ t('Explore Menu', 'استكشف القائمة') }} {{ t('→', '←') }}</NuxtLink>
       </div>
 
       <div class="favourites-grid">
