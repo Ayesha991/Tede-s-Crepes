@@ -610,7 +610,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.9rem;
+  gap: 0.65rem;
 }
 
 .product-card {
@@ -634,7 +634,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
 .product-card-thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background-color: var(--bg-beige);
 }
@@ -882,8 +882,8 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
   }
 
   .menu-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 }
 </style>
