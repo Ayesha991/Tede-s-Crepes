@@ -313,13 +313,19 @@ watch(
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.85rem;
+  min-width: 54px;
+  height: 34px;
+  padding: 0 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(100, 30, 50, 0.25);
-  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(100, 30, 50, 0.28);
+  background: rgba(248, 241, 231, 0.92);
+  backdrop-filter: blur(6px);
   color: var(--burgundy);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(100, 30, 50, 0.1);
   cursor: pointer;
   transition: all 0.2s ease;
 }
