@@ -39,21 +39,6 @@ const handleSubmit = () => {
       <div class="contact-grid">
         <div class="contact-info-col">
           <div class="info-card">
-            <span class="info-label">{{ t('Visit Us', 'زورونا') }}</span>
-            <h2 class="info-value font-serif">
-              {{ t(CAFE_INFO.address, 'ند الشبا 1') }}, {{ t(CAFE_INFO.city, 'دبي، الإمارات العربية المتحدة') }}
-            </h2>
-            <a
-              :href="CAFE_INFO.mapsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="info-link"
-            >
-              {{ t('Open in Google Maps', 'افتح في خرائط جوجل') }} {{ t('→', '←') }}
-            </a>
-          </div>
-
-          <div class="info-card">
             <span class="info-label">{{ t('Opening Hours', 'ساعات العمل') }}</span>
             <div class="hours-list">
               <div v-for="h in CAFE_INFO.hours" :key="h.days" class="hour-item">
@@ -96,6 +81,31 @@ const handleSubmit = () => {
                 <span>@teddyscrepes</span>
               </a>
             </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-label">{{ t('Visit Us', 'زورونا') }}</span>
+            <h2 class="info-value font-serif">
+              {{ t(CAFE_INFO.address, 'ند الشبا 1') }}, {{ t(CAFE_INFO.city, 'دبي، الإمارات العربية المتحدة') }}
+            </h2>
+            <a
+              :href="CAFE_INFO.mapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="info-link"
+            >
+              {{ t('Open in Google Maps', 'افتح في خرائط جوجل') }} {{ t('→', '←') }}
+            </a>
+          </div>
+
+          <div class="map-embed-wrap">
+            <iframe
+              title="Teddy’s Crepes Location"
+              src="https://www.google.com/maps?q=Nad+al+Sheba+1+Dubai&output=embed"
+              class="map-embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
 
@@ -257,6 +267,20 @@ const handleSubmit = () => {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.map-embed-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-beige);
+}
+
+.map-embed {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  display: block;
 }
 
 .contact-form-card {
