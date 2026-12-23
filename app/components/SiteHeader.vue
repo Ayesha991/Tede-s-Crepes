@@ -497,8 +497,12 @@ watch(
     display: none;
   }
   .floating-whatsapp {
-    bottom: 1.5rem;
+    bottom: 0.75rem;
     right: 1.5rem;
+  }
+  [dir='rtl'] .floating-whatsapp {
+    right: auto;
+    left: 1.5rem;
   }
 }
 
@@ -518,6 +522,11 @@ watch(
   justify-content: center;
   box-shadow: 0 8px 22px rgba(100, 30, 50, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[dir='rtl'] .floating-whatsapp {
+  right: auto;
+  left: 1rem;
 }
 
 .floating-whatsapp:hover {
