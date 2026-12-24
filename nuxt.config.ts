@@ -2,6 +2,20 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  modules: ['@nuxtjs/sanity'],
+  sanity: {
+    projectId: 'jb10rp3y',
+    dataset: 'production',
+    apiVersion: '2024-01-01',
+    useCdn: false
+  },
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://teddyscrepes.com',
+      gaId: process.env.NUXT_PUBLIC_GA_ID || '',
+      gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
+    }
+  },
   css: ['~/assets/css/main.css'],
   app: {
     head: {

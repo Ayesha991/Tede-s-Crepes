@@ -1,13 +1,34 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS, type MenuCategory, type MenuItem } from '~/data/cafe'
+import { MENU_CATEGORIES, MILK_OPTIONS, type MenuCategory, type MenuItem } from '~/data/cafe'
 import { useFavorites } from '~/composables/useFavorites'
 import { useLocale } from '~/composables/useLocale'
+import { useMenuData } from '~/composables/useMenuData'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const { isFavorite, toggleFavorite } = useFavorites()
 const { t, tCategory, tItemName, tItemDesc } = useLocale()
-const selectedItem = ref<MenuItem | null>(null)
+const { categories: sanityCategories, products: sanityProducts } = useMenuData()
+
+usePageSeo({
+  title: 'Menu — Teddy’s Crepes | Coffee, Matcha, Shakes & Sweets',
+  description:
+    'Explore the full menu at Teddy’s Crepes in Dubai: hot & iced specialty coffee, ceremonial matcha, milkshakes, refreshers, cookies, mini pancakes, and crepes.',
+  path: '/menu',
+  image: '/images/menu-hero.jpeg',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Menu', path: '/menu' }
+  ],
+  extraJsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Menu',
+    name: 'Teddy’s Crepes Menu',
+    url: 'https://teddyscrepes.com/menu'
+  }
+})
+const selectedItem = ref<(MenuItem & { imageUrl?: string }) | null>(null)
 
 const route = useRoute()
 const router = useRouter()
@@ -37,7 +58,7 @@ const selectCategory = (cat: 'All' | MenuCategory) => {
 
 const visibleCategories = computed(() => {
   if (activeCategory.value === 'All') {
-    return MENU_CATEGORIES
+    return sanityCategories.value
   }
   return [activeCategory.value]
 })
@@ -90,8 +111,8 @@ const productImages: Record<string, string> = {
   'strawberry-chocolate': '/images/delicacies/Strawberry chocolate.jpeg'
 }
 
-const itemsByCategory = (cat: MenuCategory) =>
-  MENU_ITEMS.filter((item) => item.category === cat)
+const itemsByCategory = (cat: string) =>
+  sanityProducts.value.filter((item) => item.category === cat)
 
 const shareOnWhatsApp = (item: { name: string; price: number }) => {
   const url = typeof window !== 'undefined' ? window.location.href : ''
@@ -138,6 +159,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
               src="/images/menu-hero.jpeg"
               alt="Teddy’s Crepes menu hero"
               class="curved-photo"
+              fetchpriority="high"
             />
             <div class="bars-reveal" aria-hidden="true">
               <span
@@ -166,7 +188,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           {{ t('All', 'الكل') }}
         </button>
         <button
-          v-for="cat in MENU_CATEGORIES"
+          v-for="cat in sanityCategories"
           :key="cat"
           type="button"
           role="tab"
@@ -189,7 +211,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           {{ t('All', 'الكل') }}
         </button>
         <button
-          v-for="cat in MENU_CATEGORIES"
+          v-for="cat in sanityCategories"
           :key="`${cat}-dup`"
           type="button"
           role="tab"
@@ -227,9 +249,10 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
           >
             <div class="product-card-thumb">
               <img
-                :src="productImages[item.id] || '/images/menu-drinks.jpg'"
+                :src="item.imageUrl || productImages[item.id] || '/images/menu-drinks.jpg'"
                 :alt="item.name"
                 class="product-card-img"
+                loading="lazy"
                 :class="{ 'is-matcha-zoom-out': item.category === 'Matcha' && item.id !== 'strawberry-matcha' }"
               />
               <button
@@ -304,7 +327,7 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
         </button>
         <div class="product-modal-media">
           <img
-            :src="productImages[selectedItem.id] || '/images/menu-drinks.jpg'"
+            :src="selectedItem.imageUrl || productImages[selectedItem.id] || '/images/menu-drinks.jpg'"
             :alt="selectedItem.name"
             class="product-modal-img"
           />

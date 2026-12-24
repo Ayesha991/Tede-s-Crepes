@@ -2,8 +2,20 @@
 import { ref } from 'vue'
 import { CAFE_INFO } from '~/data/cafe'
 import { useLocale } from '~/composables/useLocale'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const { t } = useLocale()
+
+usePageSeo({
+  title: 'Contact & Location — Teddy’s Crepes | Nad al Sheba 1, Dubai',
+  description:
+    'Visit Teddy’s Crepes in Nad al Sheba 1, Dubai. Open daily 12:00 PM – 11:00 PM. Reach us on WhatsApp or Instagram @teddyscrepes.',
+  path: '/contact',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' }
+  ]
+})
 
 const name = ref('')
 const email = ref('')

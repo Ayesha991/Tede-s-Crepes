@@ -522,7 +522,8 @@ watch(
 }
 
 @media (max-width: 767px) {
-  .site-header:not(.is-scrolled) .brand-wordmark {
+  .site-header.is-transparent .brand-wordmark,
+  .site-header.is-menu-hero .brand-wordmark {
     color: #ffffff;
   }
 }

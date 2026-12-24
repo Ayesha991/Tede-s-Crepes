@@ -2,8 +2,67 @@
 import { computed, onMounted, ref } from 'vue'
 import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS, MILK_OPTIONS } from '~/data/cafe'
 import { useLocale } from '~/composables/useLocale'
+import { usePageSeo } from '~/composables/usePageSeo'
+import { useMenuData } from '~/composables/useMenuData'
 
 const { isAr, t, tCategory, tItemName } = useLocale()
+const { categories: sanityCategories, products: sanityProducts, categoryImages: sanityCategoryImages } = useMenuData()
+
+usePageSeo({
+  title: 'Teddy’s Crepes — Specialty Coffee, Matcha & Crepes in Dubai',
+  description:
+    'Visit Teddy’s Crepes in Nad al Sheba 1, Dubai for specialty coffee, ceremonial Uji matcha, signature crepes, cookies, and refreshing fizzes.',
+  path: '/',
+  image: '/images/home-hero.jpeg',
+  keywords: [
+    'Teddy’s Crepes',
+    'Nad al Sheba 1 cafe',
+    'Dubai specialty coffee',
+    'matcha Dubai',
+    'crepes Dubai'
+  ],
+  extraJsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CafeOrCoffeeShop',
+        name: CAFE_INFO.name,
+        url: 'https://teddyscrepes.com',
+        telephone: CAFE_INFO.phone,
+        priceRange: 'AED 13 - AED 30',
+        servesCuisine: ['Coffee', 'Matcha', 'Crepes', 'Desserts'],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: CAFE_INFO.address,
+          addressLocality: 'Dubai',
+          addressCountry: 'AE'
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday'
+            ],
+            opens: '12:00',
+            closes: '23:00'
+          }
+        ],
+        sameAs: [CAFE_INFO.instagramUrl]
+      },
+      {
+        '@type': 'WebSite',
+        name: CAFE_INFO.name,
+        url: 'https://teddyscrepes.com'
+      }
+    ]
+  }
+})
 
 const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
   'Hot Coffee': {
@@ -33,7 +92,7 @@ const categoryVisuals: Record<string, { image: string; subtitle: string }> = {
 }
 
 const countByCategory = (cat: string) =>
-  MENU_ITEMS.filter((item) => item.category === cat).length
+  sanityProducts.value.filter((item) => item.category === cat).length
 
 const featuredProductImages: Record<string, string> = {
   espresso: '/images/coffees/espresso.jpeg',
@@ -141,6 +200,7 @@ onMounted(() => {
           alt="Teddy’s Crepes hero"
           class="hero-bg-img"
           :class="{ 'is-rtl': isAr }"
+          fetchpriority="high"
         />
         <div class="hero-scrim" aria-hidden="true" />
       </div>
@@ -184,7 +244,7 @@ onMounted(() => {
     <section id="categories" class="category-ribbon reveal">
       <div class="container medallion-viewport">
         <div class="medallion-strip">
-          <template v-for="(cat, idx) in [...MENU_CATEGORIES, ...MENU_CATEGORIES]" :key="`${cat}-${idx}`">
+          <template v-for="(cat, idx) in [...sanityCategories, ...sanityCategories]" :key="`${cat}-${idx}`">
             <NuxtLink
               :to="`/menu?category=${encodeURIComponent(cat)}`"
               class="medallion"
@@ -222,7 +282,7 @@ onMounted(() => {
 
                 <div class="medallion-photo-wrap">
                   <img
-                    :src="categoryVisuals[cat]?.image"
+                    :src="sanityCategoryImages[cat] || categoryVisuals[cat]?.image"
                     :alt="cat"
                     class="medallion-photo"
                   />

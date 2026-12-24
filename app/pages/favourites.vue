@@ -3,9 +3,21 @@ import { ref } from 'vue'
 import type { MenuItem } from '~/data/cafe'
 import { useFavorites } from '~/composables/useFavorites'
 import { useLocale } from '~/composables/useLocale'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const { favoriteItems, isFavorite, toggleFavorite } = useFavorites()
 const { t, tCategory, tItemName, tItemDesc } = useLocale()
+
+usePageSeo({
+  title: 'Your Favourites — Teddy’s Crepes',
+  description: 'View your saved favourite drinks and sweets from Teddy’s Crepes.',
+  path: '/favourites',
+  noIndex: true,
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Favourites', path: '/favourites' }
+  ]
+})
 const selectedItem = ref<MenuItem | null>(null)
 
 const shareOnWhatsApp = (item: { name: string; price: number }) => {
