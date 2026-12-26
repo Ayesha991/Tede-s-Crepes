@@ -153,7 +153,7 @@ const scrollCarousel = (cat: string, direction: -1 | 1) => {
 }
 
 const featuredProducts = computed(() =>
-  MENU_ITEMS.filter((item) => item.featured).slice(0, 4)
+  sanityProducts.value.filter((item) => item.featured).slice(0, 4)
 )
 
 const favouriteIds = [
@@ -164,7 +164,7 @@ const favouriteIds = [
 ]
 
 const favouriteProducts = computed(() =>
-  MENU_ITEMS.filter((item) => favouriteIds.includes(item.id))
+  sanityProducts.value.filter((item) => favouriteIds.includes(item.id))
 )
 
 onMounted(() => {
@@ -342,7 +342,7 @@ onMounted(() => {
             >
               <div class="featured-cat-avatar">
                 <img
-                  :src="featuredProductImages[item.id] || categoryVisuals[item.category]?.image"
+                  :src="item.imageUrl || featuredProductImages[item.id] || categoryVisuals[item.category]?.image"
                   :alt="item.name"
                   class="featured-cat-img"
                 />
@@ -393,7 +393,7 @@ onMounted(() => {
         >
           <div class="fav-thumb">
             <img
-              :src="featuredProductImages[item.id] || categoryVisuals[item.category]?.image"
+              :src="item.imageUrl || featuredProductImages[item.id] || categoryVisuals[item.category]?.image"
               :alt="item.name"
               class="fav-img"
             />
