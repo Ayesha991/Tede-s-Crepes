@@ -620,6 +620,10 @@ onMounted(() => {
 }
 
 @media (min-width: 768px) {
+  .hero-eyebrow {
+    display: none;
+  }
+
   .featured-header .eyebrow {
     display: block;
   }
