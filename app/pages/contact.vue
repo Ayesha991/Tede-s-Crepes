@@ -108,6 +108,17 @@ const handleSubmit = async () => {
                 </svg>
                 <span>@teddyscrepes</span>
               </a>
+              <a
+                :href="`mailto:${CAFE_INFO.email}`"
+                class="info-link"
+                aria-label="Email"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{{ CAFE_INFO.email }}</span>
+              </a>
             </div>
           </div>
 
