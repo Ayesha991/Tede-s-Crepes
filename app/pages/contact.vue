@@ -22,7 +22,7 @@ const email = ref('')
 const message = ref('')
 const submitted = ref(false)
 
-const RECIPIENT_EMAIL = 'hello@teddyscrepes.com'
+const RECIPIENT_EMAIL = 'hello@teddyscrepes.ae'
 
 const handleSubmit = () => {
   if (!name.value.trim() || !message.value.trim()) return

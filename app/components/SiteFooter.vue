@@ -25,8 +25,15 @@ const { t } = useLocale()
       <div class="footer-col">
         <p class="footer-heading">Address</p>
         <p class="footer-address">
-          {{ CAFE_INFO.address }}<br />
-          {{ CAFE_INFO.city }}
+          <a
+            :href="CAFE_INFO.mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-address-link"
+          >
+            {{ CAFE_INFO.address }}<br />
+            {{ CAFE_INFO.city }}
+          </a>
         </p>
       </div>
 

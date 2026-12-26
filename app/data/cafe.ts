@@ -237,7 +237,7 @@ export const CAFE_INFO = {
   instagramUrl:
     'https://www.instagram.com/teddyscrepes?hvrq=MW1wMmo5cmM0cGh6cg%3D%3D&utm_source=qr',
   mapsUrl: 'https://maps.app.goo.gl/eZckYRA5QJtikh7M9?g_st=ipc',
-  email: '[hello@teddyscrepes.com]',
+  email: 'hello@teddyscrepes.ae',
   hours: [
     { days: 'Monday – Friday', time: '12:00 PM – 11:00 PM' },
     { days: 'Saturday – Sunday', time: '12:00 PM – 11:00 PM' }
