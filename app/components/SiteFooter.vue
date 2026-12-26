@@ -73,13 +73,28 @@ const { t } = useLocale()
               <span>@teddyscrepes</span>
             </a>
           </li>
-          <li>{{ CAFE_INFO.email }}</li>
+          <li>
+            <a :href="`mailto:${CAFE_INFO.email}`">
+              {{ CAFE_INFO.email }}
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
       <p>© {{ new Date().getFullYear() }} {{ CAFE_INFO.name }}. {{ t('All rights reserved.', 'جميع الحقوق محفوظة.') }}</p>
+      <p class="footer-credit">
+        Developed by
+        <a
+          href="https://www.linkedin.com/in/asaddiqa/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-credit-link"
+        >
+          Ayesha Saddiqa
+        </a>
+      </p>
     </div>
   </footer>
 </template>
@@ -163,6 +178,22 @@ const { t } = useLocale()
 
 .footer-bottom p {
   margin: 0;
+}
+
+.footer-credit {
+  margin-top: 0.45rem !important;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.footer-credit-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-credit-link:hover {
+  opacity: 1;
 }
 
 .footer-social-link {
