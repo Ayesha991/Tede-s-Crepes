@@ -562,6 +562,12 @@ const shareOnWhatsApp = (item: { name: string; price: number }) => {
   display: none;
 }
 
+@media (min-width: 768px) {
+  .cat-tab-duplicate {
+    display: none !important;
+  }
+}
+
 .cat-tab-duplicate {
   display: none;
 }
