@@ -13,7 +13,7 @@ export interface PageSeoOptions {
 
 export const usePageSeo = (options: PageSeoOptions) => {
   const config = useRuntimeConfig()
-  const siteUrl = (config.public.siteUrl || 'https://teddyscrepes.com').replace(/\/+$/, '')
+  const siteUrl = (config.public.siteUrl || 'https://www.teddyscrepes.ae').replace(/\/+$/, '')
   const canonicalUrl = `${siteUrl}${options.path.startsWith('/') ? options.path : `/${options.path}`}`
   const ogImage = options.image
     ? options.image.startsWith('http')

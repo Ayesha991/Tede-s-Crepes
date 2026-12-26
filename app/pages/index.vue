@@ -27,7 +27,7 @@ usePageSeo({
       {
         '@type': 'CafeOrCoffeeShop',
         name: CAFE_INFO.name,
-        url: 'https://teddyscrepes.com',
+        url: 'https://www.teddyscrepes.ae',
         telephone: CAFE_INFO.phone,
         priceRange: 'AED 13 - AED 30',
         servesCuisine: ['Coffee', 'Matcha', 'Crepes', 'Desserts'],
@@ -58,7 +58,7 @@ usePageSeo({
       {
         '@type': 'WebSite',
         name: CAFE_INFO.name,
-        url: 'https://teddyscrepes.com'
+        url: 'https://www.teddyscrepes.ae'
       }
     ]
   }

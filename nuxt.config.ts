@@ -15,7 +15,7 @@ export default defineNuxtConfig({
     smtpUser: process.env.SMTP_USER || 'hello@teddyscrepes.ae',
     smtpPass: process.env.SMTP_PASS || '',
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://teddyscrepes.com',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.teddyscrepes.ae',
       gaId: process.env.NUXT_PUBLIC_GA_ID || '',
       gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
     }

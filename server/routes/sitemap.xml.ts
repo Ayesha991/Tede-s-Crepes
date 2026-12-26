@@ -2,7 +2,7 @@ import { MENU_CATEGORIES } from '~/data/cafe'
 
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig()
-  const siteUrl = (config.public.siteUrl || 'https://teddyscrepes.com').replace(/\/+$/, '')
+  const siteUrl = (config.public.siteUrl || 'https://www.teddyscrepes.ae').replace(/\/+$/, '')
   const now = new Date().toISOString().split('T')[0]
 
   const staticRoutes = [

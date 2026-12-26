@@ -25,7 +25,7 @@ usePageSeo({
     '@context': 'https://schema.org',
     '@type': 'Menu',
     name: 'Teddy’s Crepes Menu',
-    url: 'https://teddyscrepes.com/menu'
+    url: 'https://www.teddyscrepes.ae/menu'
   }
 })
 const selectedItem = ref<(MenuItem & { imageUrl?: string }) | null>(null)
