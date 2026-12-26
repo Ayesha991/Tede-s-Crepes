@@ -521,8 +521,10 @@ onMounted(() => {
   object-position: 65% center;
 }
 
-.hero-bg-img.is-rtl {
-  transform: scaleX(-1);
+@media (max-width: 767px) {
+  .hero-bg-img.is-rtl {
+    transform: scaleX(-1);
+  }
 }
 
 .hero-scrim {
