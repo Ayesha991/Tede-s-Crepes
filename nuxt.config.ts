@@ -10,6 +10,10 @@ export default defineNuxtConfig({
     useCdn: false
   },
   runtimeConfig: {
+    smtpHost: process.env.SMTP_HOST || '',
+    smtpPort: Number(process.env.SMTP_PORT || 465),
+    smtpUser: process.env.SMTP_USER || 'hello@teddyscrepes.ae',
+    smtpPass: process.env.SMTP_PASS || '',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://teddyscrepes.com',
       gaId: process.env.NUXT_PUBLIC_GA_ID || '',

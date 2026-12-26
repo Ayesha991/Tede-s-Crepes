@@ -20,21 +20,37 @@ usePageSeo({
 const name = ref('')
 const email = ref('')
 const message = ref('')
+const sending = ref(false)
 const submitted = ref(false)
+const errorMsg = ref('')
 
-const RECIPIENT_EMAIL = 'hello@teddyscrepes.ae'
+const handleSubmit = async () => {
+  if (!name.value.trim() || !message.value.trim() || sending.value) return
+  sending.value = true
+  submitted.value = false
+  errorMsg.value = ''
 
-const handleSubmit = () => {
-  if (!name.value.trim() || !message.value.trim()) return
-  const subject = encodeURIComponent(`Contact Form Inquiry from ${name.value}`)
-  const body = encodeURIComponent(
-    `Name: ${name.value}\nEmail: ${email.value || 'N/A'}\n\nMessage:\n${message.value}`
-  )
-  window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`
-  submitted.value = true
-  name.value = ''
-  email.value = ''
-  message.value = ''
+  try {
+    await $fetch('/api/contact', {
+      method: 'POST',
+      body: {
+        name: name.value,
+        email: email.value,
+        message: message.value
+      }
+    })
+    submitted.value = true
+    name.value = ''
+    email.value = ''
+    message.value = ''
+  } catch {
+    errorMsg.value = t(
+      'Could not send message right now. Please try again or contact us on WhatsApp.',
+      'تعذر إرسال الرسالة حالياً. يرجى المحاولة لاحقاً أو التواصل معنا عبر واتساب.'
+    )
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -153,12 +169,15 @@ const handleSubmit = () => {
             />
           </div>
 
-          <button type="submit" class="btn-primary form-submit">
-            {{ t('Send', 'إرسال') }}
+          <button type="submit" class="btn-primary form-submit" :disabled="sending">
+            {{ sending ? t('Sending…', 'جاري الإرسال…') : t('Send', 'إرسال') }}
           </button>
 
           <p v-if="submitted" class="form-success">
-            {{ t('Opening your email app…', 'جاري فتح تطبيق البريد الإلكتروني…') }}
+            {{ t('Message sent! We’ll get back to you soon.', 'تم إرسال رسالتك! سنتواصل معك قريباً.') }}
+          </p>
+          <p v-if="errorMsg" class="form-error">
+            {{ errorMsg }}
           </p>
         </form>
       </div>
@@ -349,6 +368,13 @@ const handleSubmit = () => {
   margin: 0.85rem 0 0;
   font-size: 0.88rem;
   color: var(--burgundy);
+  text-align: center;
+}
+
+.form-error {
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  color: #b91c1c;
   text-align: center;
 }
 
