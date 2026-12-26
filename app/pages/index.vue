@@ -620,6 +620,10 @@ onMounted(() => {
 }
 
 @media (min-width: 768px) {
+  .hero-content {
+    transform: translateY(-3.5rem);
+  }
+
   .hero-eyebrow {
     display: none;
   }
