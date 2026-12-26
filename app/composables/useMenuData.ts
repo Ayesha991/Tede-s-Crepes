@@ -47,7 +47,9 @@ export const useMenuData = () => {
 
   const categories = computed(() => {
     if (data.value?.categories?.length) {
-      return data.value.categories.map((c) => c.title)
+      return data.value.categories
+        .map((c) => c.title)
+        .filter((title) => title && title.toLowerCase() !== 'all')
     }
     return [...MENU_CATEGORIES]
   })
